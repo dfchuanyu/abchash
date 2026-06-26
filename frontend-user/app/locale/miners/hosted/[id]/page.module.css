@@ -1,0 +1,914 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(110deg, rgb(3, 12, 32) 13%, rgb(9, 20, 54) 37%, rgb(16, 37, 85) 50%, rgb(11, 28, 66) 62%, rgb(3, 7, 21) 90%);
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+/* Product Hero Section */
+.productHero {
+  display: flex;
+  gap: 40px;
+  padding: 60px 180px 40px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Image Gallery */
+.imageGallery {
+  width: 530px;
+  flex-shrink: 0;
+  background: rgba(11, 25, 48, 0.46);
+  border: 2px solid rgba(73, 98, 145, 0.62);
+  border-radius: 12px;
+  padding: 40px;
+  position: relative;
+}
+
+.mainImage {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.mainImageInner {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.navButton:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.navButton.prev {
+  left: -20px;
+}
+
+.navButton.next {
+  right: -20px;
+}
+
+.thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.thumbnail {
+  width: 74px;
+  height: 74px;
+  background: rgba(5, 14, 42, 0.75);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.thumbnail:hover,
+.thumbnail.active {
+  border-color: rgba(71, 140, 230, 0.72);
+  box-shadow: 0 2px 4px 2px rgba(162, 210, 255, 0.12);
+}
+
+.thumbnailImage {
+  max-width: 80%;
+  max-height: 80%;
+  object-fit: contain;
+}
+
+/* Product Info */
+.productInfo {
+  flex: 1;
+}
+
+.productHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.productBadge {
+  background: #000;
+  color: #fff;
+  font-size: 16px;
+  padding: 6px 16px;
+  border-radius: 5px;
+}
+
+.productName {
+  font-size: 30px;
+  font-weight: 500;
+  color: #fff;
+  margin: 0;
+}
+
+/* Price Card */
+.priceCard {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(211, 184, 254, 0) 35%, rgba(137, 118, 245, 0.12) 88%), 
+              linear-gradient(90deg, rgba(24, 23, 39, 0.3) 0%, rgba(24, 23, 39, 0.3) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(73, 98, 145, 0.6);
+  border-radius: 8px;
+  padding: 10px 0;
+  margin-bottom: 20px;
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  padding: 9px 30px;
+  min-height: 40px;
+}
+
+.priceLabel {
+  width: 120px;
+  font-size: 16px;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.priceValue {
+  font-size: 16px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.priceHint {
+  font-size: 14px;
+  color: #999;
+  margin-left: 12px;
+}
+
+.priceHighlight {
+  font-size: 20px;
+  color: #619EFF;
+  font-weight: 500;
+}
+
+.priceDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 8px 30px;
+}
+
+/* Electricity Days Selector */
+.daySelector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dayOption {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ccc;
+  border-radius: 20px;
+  padding: 4px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.dayOption:hover {
+  border-color: rgba(90, 150, 255, 0.6);
+  color: #fff;
+}
+
+.dayOptionActive {
+  background: rgba(90, 150, 255, 0.2);
+  border-color: rgba(90, 150, 255, 0.8);
+  color: #619EFF;
+}
+
+/* Quantity Selector */
+.quantitySelector {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(90, 150, 255, 0.8);
+  border-radius: 40px;
+  height: 34px;
+  width: 140px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.quantityButton {
+  width: 36px;
+  height: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+
+.quantityButton:hover:not(:disabled) svg rect {
+  fill: #fff;
+}
+
+.quantityButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.quantityInput {
+  width: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+  outline: none;
+  -moz-appearance: textfield;
+  padding: 0;
+}
+
+.quantityInput::-webkit-outer-spin-button,
+.quantityInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Tax Row */
+.taxRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  margin-bottom: 4px;
+}
+
+.taxLabel {
+  font-size: 14px;
+  color: #999;
+}
+
+.taxValue {
+  font-size: 14px;
+  color: #FF912A;
+  font-weight: 500;
+}
+
+/* Total Price */
+.totalRow {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.totalLabel {
+  font-size: 18px;
+  color: #999;
+}
+
+.totalPrice {
+  font-size: 28px;
+  font-weight: 500;
+  background: linear-gradient(90deg, #FF912A, #FFBD22);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Action Buttons */
+.actionButtons {
+  display: flex;
+  gap: 20px;
+}
+
+.addToCartButton {
+  padding: 12px 32px;
+  background: rgba(225, 235, 246, 0.85);
+  border: 1px solid rgba(90, 150, 255, 0.8);
+  border-radius: 40px;
+  color: #000;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.addToCartButton:hover {
+  background: rgba(225, 235, 246, 1);
+}
+
+.buyNowButton {
+  padding: 12px 32px;
+  background: linear-gradient(157deg, rgb(15, 60, 185) 27%, rgb(38, 83, 210) 40%, rgb(54, 98, 227) 52%, rgb(79, 123, 255) 73%);
+  border: 1px solid rgba(90, 150, 255, 0.72);
+  border-radius: 40px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.buyNowButton:hover {
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+
+/* Content Container */
+.contentContainer {
+  padding: 0 180px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Section Title */
+.sectionTitle {
+  font-size: 30px;
+  font-weight: 500;
+  background: linear-gradient(180deg, #fff 21%, #DBE3FA 59%, #7695EA 85%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 1px -2px 3px rgba(16, 23, 44, 0.48);
+  margin: 0 0 32px;
+}
+
+/* Miner Params */
+.paramsSection {
+  margin-bottom: 60px;
+}
+
+.paramsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.paramCard {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(111, 113, 183, 0) 60%, rgba(111, 95, 255, 0.05) 88%), 
+              linear-gradient(90deg, rgba(41, 61, 118, 0.15) 0%, rgba(41, 61, 118, 0.15) 100%);
+  backdrop-filter: blur(4px);
+  border-radius: 8px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  gap: 6px;
+}
+
+.paramIcon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.iconHashrate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0; 
+  background: radial-gradient(
+    ellipse 85% 85% at 50% 35%, 
+    rgba(37, 99, 235, 0.6) 0%,
+    rgba(37, 99, 235, 0.15) 50%,
+    transparent 85%
+  );
+  filter: blur(15px); 
+}
+
+.iconPower {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 85% 85% at 50% 35%, 
+    rgba(249, 115, 22, 0.45) 0%,
+    rgba(236, 72, 153, 0.15) 45%,
+    transparent 85% 
+  );
+  filter: blur(15px);
+}
+
+.iconPe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 85% 85% at 50% 35%, 
+    rgba(139, 92, 246, 0.5) 0%,
+    rgba(109, 40, 217, 0.2) 50%,
+    transparent 85%
+  );
+  filter: blur(15px);
+}
+
+.iconAlgo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 85% 85% at 50% 35%, 
+    rgba(14, 165, 233, 0.5) 0%,
+    rgba(14, 165, 233, 0.15) 50%,
+    transparent 85%
+  );
+  filter: blur(15px);
+}
+
+.paramIconSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.paramValue {
+  font-size: 22px;
+  font-weight: 500;
+  color: #fff;
+  margin: 0;
+  text-align: center;
+}
+
+.paramLabel {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  text-align: center;
+}
+
+/* Product Details */
+.detailsSection {
+  margin-bottom: 60px;
+}
+
+.detailsCard {
+  background: rgba(72, 84, 127, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  padding: 20px 40px;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.detailItem {
+  padding: 16px 0;
+}
+
+.detailLabel {
+  font-size: 16px;
+  color: #999;
+  margin: 0 0 12px;
+}
+
+.detailValue {
+  font-size: 16px;
+  color: #fff;
+  font-weight: 500;
+  margin: 0;
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+
+.detailsDivider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Product fees */
+.feesSection {
+  margin-bottom: 60px;
+}
+.feeText {
+  font-size: 16px;
+  line-height: 28px;
+}
+
+
+/* Earnings Chart */
+.chartSection {
+  margin-bottom: 60px;
+}
+
+.chartCard {
+  background: rgba(72, 84, 127, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  padding: 20px 40px;
+  height: 187px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chartPlaceholder {
+  font-size: 16px;
+  color: #999;
+}
+
+.earningsChartSvg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Fee Description */
+.feeSection {
+  margin-bottom: 60px;
+}
+
+.feeCard {
+  background: rgba(72, 84, 127, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  padding: 20px 30px;
+}
+
+.feeText {
+  font-size: 16px;
+  color: #fff;
+  line-height: 28px;
+  margin: 0;
+}
+
+/* Inventory Section */
+.inventorySection {
+  margin-bottom: 60px;
+}
+
+.inventoryCard {
+  background: rgba(72, 84, 127, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  padding: 20px 40px;
+}
+
+.inventoryGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+
+.inventoryItem {
+  text-align: center;
+}
+
+.inventoryLabel {
+  font-size: 14px;
+  color: #999;
+  margin: 0 0 8px;
+}
+
+.inventoryValue {
+  font-size: 16px;
+  color: #fff;
+  font-weight: 500;
+  margin: 0;
+}
+
+.inventoryHighlight {
+  color: #4FC3F7;
+}
+
+.cartButton {
+  width: 40px;
+  height: 40px;
+  background: rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(90, 150, 255, 0.5);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* FAQ Section */
+.faqSection {
+  margin-bottom: 60px;
+}
+
+.faqItem {
+  background: rgba(72, 84, 127, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.faqItem:hover {
+  background: rgba(72, 84, 127, 0.35);
+}
+
+.faqItemOpen {
+  border-color: rgba(97, 158, 255, 0.4);
+}
+
+.faqHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.faqQuestion {
+  font-size: 16px;
+  color: #fff;
+  margin: 0;
+  flex: 1;
+  padding-right: 16px;
+}
+
+.faqIcon {
+  color: #999;
+  transition: transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.faqIconOpen {
+  transform: rotate(180deg);
+  color: #619EFF;
+}
+
+.faqAnswer {
+  padding: 0 24px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.faqAnswerText {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 24px;
+  margin: 16px 0 0;
+  white-space: pre-wrap;
+}
+
+/* Disclaimer Section */
+.disclaimerSection {
+  margin-bottom: 60px;
+}
+
+.disclaimerCard {
+  background: rgba(72, 84, 127, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  padding: 20px 30px;
+}
+
+.disclaimerText {
+  font-size: 16px;
+  color: #fff;
+  line-height: 28px;
+  margin: 0;
+}
+
+/* Loading & Error */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  gap: 16px;
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(100, 150, 255, 0.2);
+  border-top-color: #4FC3F7;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.retryButton {
+  padding: 10px 32px;
+  background: linear-gradient(135deg, rgba(30, 60, 100, 0.8) 0%, rgba(20, 40, 80, 0.8) 100%);
+  border: 1px solid rgba(100, 150, 255, 0.3);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.retryButton:hover {
+  background: linear-gradient(135deg, rgba(40, 80, 140, 0.9) 0%, rgba(30, 60, 100, 0.9) 100%);
+  border-color: rgba(100, 150, 255, 0.6);
+}
+
+/* Q&A Section */
+.qaList {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.qaItem {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.qaItem:last-child {
+  border-bottom: none;
+}
+
+.qaQuestion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.qaQuestion:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.qaQuestionText {
+  font-size: 16px;
+  color: #fff;
+  margin: 0;
+}
+
+.qaArrow {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  transition: transform 0.3s;
+}
+
+.qaArrowOpen {
+  transform: rotate(180deg);
+}
+
+.qaAnswer {
+  padding: 0 30px;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease-out;
+  background: rgba(72, 84, 127, 0.25);
+}
+
+.qaAnswerOpen {
+  padding: 24px 30px;
+  max-height: 500px;
+}
+
+.qaAnswerText {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.qaAnswerText p {
+  margin: 0 0 8px;
+}
+
+.qaAnswerText p:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+  .productHero,
+  .contentContainer {
+    padding-left: 60px;
+    padding-right: 60px;
+  }
+
+  .paramsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detailsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .inventoryGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .productHero {
+    flex-direction: column;
+  }
+
+  .imageGallery {
+    width: 100%;
+    max-width: 530px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .productHero,
+  .contentContainer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .paramsGrid,
+  .detailsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .inventoryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .actionButtons {
+    flex-direction: column;
+  }
+
+  .addToCartButton,
+  .buyNowButton {
+    width: 100%;
+  }
+}

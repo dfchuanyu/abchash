@@ -1,0 +1,452 @@
+.page {
+  padding: 0;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.breadcrumbLink {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.breadcrumbCurrent {
+  color: #fff;
+}
+
+/* Title */
+.pageTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 20px;
+}
+
+/* Table */
+.tableWrapper {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(62, 81, 130, 0.4);
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px;
+}
+
+/* Table Header */
+.table thead th {
+  padding: 16px 16px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  background: rgba(30, 40, 70, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Table Body */
+.table tbody tr {
+  transition: background 0.2s;
+}
+
+.table tbody tr:nth-child(odd) {
+  background: rgba(72, 84, 127, 0.12);
+}
+
+.table tbody tr:nth-child(even) {
+  background: rgba(72, 84, 127, 0.25);
+}
+
+.table tbody tr:hover {
+  background: rgba(72, 84, 127, 0.35);
+}
+
+.table tbody td {
+  padding: 14px 16px;
+  font-size: 16px;
+  color: #fff;
+  white-space: nowrap;
+  border: none;
+  text-align: center;
+}
+
+/* Status Cell */
+.statusCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.statusDotRunning {
+  background: #40FFD3;
+  box-shadow: 0 0 6px #40FFD3;
+}
+
+.statusDotStopped {
+  background: #FF6B6B;
+  box-shadow: 0 0 6px #FF6B6B;
+}
+
+.statusTextRunning {
+  color: #40FFD3;
+}
+
+.statusTextStopped {
+  color: #FF6B6B;
+}
+
+/* Action Cell */
+.actionCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.actionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #489CFF;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.3s;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.actionLink:hover {
+  color: #6BB5FF;
+}
+
+.actionIcon {
+  font-size: 14px;
+}
+
+.actionSeparator {
+  color: rgba(255, 255, 255, 0.2);
+  user-select: none;
+}
+
+.toggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+
+.toggleBtnStop {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.toggleBtnStop:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.toggleBtnStart {
+  color: #489CFF;
+}
+
+.toggleBtnStart:hover {
+  color: #6BB5FF;
+}
+
+/* Mining Address - obfuscated */
+.miningAddress {
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 1px;
+}
+
+/* ======================== */
+/* Configure Miner Modal    */
+/* ======================== */
+
+/* Overlay */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Modal */
+.modal {
+  width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 2px solid rgba(131, 206, 252, 0.75);
+  box-shadow: 2px 3px 6px 4px rgba(0, 0, 0, 0.45);
+  opacity: 0.95;
+  backdrop-filter: blur(1px);
+  padding: 24px 40px 40px;
+  background:
+    linear-gradient(130.7deg, rgba(63, 207, 255, 0.054) 11.649%, rgba(117, 142, 248, 0.082) 58.675%, rgba(166, 84, 243, 0.108) 81.196%),
+    radial-gradient(ellipse at center bottom, rgba(14, 58, 124, 0.98) 0%, rgba(8, 41, 82, 0.99) 50%, rgba(5, 32, 61, 0.995) 75%, rgba(2, 24, 40, 1) 100%);
+}
+
+/* Modal Header */
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modalTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+.modalClose {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.modalClose:hover {
+  color: #fff;
+}
+
+/* Form Group */
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.formLabel {
+  display: block;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 8px;
+  line-height: 24px;
+}
+
+.formInput {
+  width: 100%;
+  height: 42px;
+  background: rgba(6, 24, 48, 0.65);
+  backdrop-filter: blur(4.5px);
+  border: 1px solid rgba(79, 147, 237, 0.8);
+  border-radius: 4px;
+  box-shadow: 1px 1px 3px 1px rgba(34, 77, 168, 0.15);
+  color: #fff;
+  font-size: 14px;
+  padding: 0 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.formInput::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+}
+
+.formInput:focus {
+  border-color: rgba(79, 147, 237, 1);
+}
+
+/* Select */
+.formSelect {
+  width: 100%;
+  height: 42px;
+  background: rgba(6, 24, 48, 0.65);
+  backdrop-filter: blur(4.5px);
+  border: 1px solid rgba(79, 147, 237, 0.8);
+  border-radius: 4px;
+  box-shadow: 1px 1px 3px 1px rgba(34, 77, 168, 0.15);
+  color: #fff;
+  font-size: 14px;
+  padding: 0 16px;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7' fill='none'%3E%3Cpath d='M1 1L6 6L11 1' stroke='rgba(255,255,255,0.6)' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.formSelect option {
+  background: #0a1f3d;
+  color: #fff;
+}
+
+/* Description */
+.formDesc {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 18px;
+  margin-top: 8px;
+}
+
+/* Checkboxes */
+.checkboxGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(153, 153, 153, 0.8);
+  cursor: pointer;
+}
+
+.checkboxInput {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.checkboxInput:checked {
+  background: #5d90ff;
+  border-color: #5d90ff;
+}
+
+.checkboxInput:checked::after {
+  content: '✓';
+  position: absolute;
+  top: -2px;
+  left: 1px;
+  font-size: 10px;
+  color: #fff;
+  line-height: 1;
+}
+
+/* Verification Row */
+.verificationRow {
+  display: flex;
+  gap: 0;
+}
+
+.verificationInput {
+  flex: 1;
+  height: 42px;
+  background: rgba(6, 24, 48, 0.65);
+  backdrop-filter: blur(4.5px);
+  border: 1px solid rgba(79, 147, 237, 0.8);
+  border-radius: 4px 0 0 4px;
+  box-shadow: 1px 1px 3px 1px rgba(34, 77, 168, 0.15);
+  color: #fff;
+  font-size: 14px;
+  padding: 0 16px;
+  outline: none;
+}
+
+.verificationInput::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.sendCodeBtn {
+  height: 42px;
+  padding: 0 16px;
+  background: rgba(6, 24, 48, 0.65);
+  border: 1px solid rgba(79, 147, 237, 0.8);
+  border-left: none;
+  border-radius: 0 4px 4px 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.sendCodeBtn:hover {
+  color: #fff;
+}
+
+.verificationHint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 8px;
+  line-height: 24px;
+}
+
+/* Submit Button */
+.modalSubmitBtn {
+  display: block;
+  width: 160px;
+  height: 46px;
+  margin: 24px auto 0;
+  border-radius: 6px;
+  background: linear-gradient(162.25deg, rgb(72, 153, 246) 11.017%, rgb(36, 118, 242) 43.949%, rgb(75, 75, 243) 76.268%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.modalSubmitBtn:hover {
+  opacity: 0.85;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+  .table tbody td,
+  .table thead th {
+    padding: 12px 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal {
+    width: 95vw;
+    padding: 20px;
+  }
+}

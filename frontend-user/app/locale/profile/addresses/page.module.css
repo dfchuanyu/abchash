@@ -1,0 +1,377 @@
+.page {
+  padding: 0;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.breadcrumbLink {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.breadcrumbCurrent {
+  color: #fff;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.createBtn {
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #489CFF, #3B7BE0);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 500;
+  color: #fff;
+  margin: 0;
+}
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: linear-gradient(162deg, #4899F6 11%, #2476F2 44%, #4B4BF3 76%);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.addBtn:hover {
+  box-shadow: 0 6px 20px rgba(72, 153, 246, 0.4);
+}
+
+/* Address Card */
+.addressList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.addressCard {
+  background: linear-gradient(175.3deg, rgba(9, 22, 43, 0.72) 11.911%, rgba(19, 30, 65, 0.72) 88.089%);
+  backdrop-filter: blur(7px);
+  border: 2px solid rgba(110, 110, 110, 0.6);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  padding: 24px 32px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  transition: border-color 0.3s;
+}
+
+.addressCard:hover {
+  border-color: rgba(72, 153, 246, 0.5);
+}
+
+.addressCardDefault {
+  border-color: rgba(72, 153, 246, 0.6);
+}
+
+.addressInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.addressTopRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.addressName {
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.addressPhone {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.addressEmail {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.defaultBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 12px;
+  background: rgba(72, 153, 246, 0.2);
+  border: 1px solid rgba(72, 153, 246, 0.5);
+  border-radius: 4px;
+  font-size: 13px;
+  color: #489CFF;
+}
+
+.addressDetail {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+}
+
+.addressZip {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.addressActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.actionBtn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.actionBtnDanger {
+  composes: actionBtn;
+}
+
+.actionBtnDanger:hover {
+  border-color: rgba(255, 80, 80, 0.6);
+  color: #ff6b6b;
+}
+
+.setDefaultBtn {
+  composes: actionBtn;
+}
+
+.setDefaultBtn:hover {
+  border-color: rgba(72, 153, 246, 0.6);
+  color: #489CFF;
+}
+
+/* Empty State */
+.emptyState {
+  text-align: center;
+  padding: 80px 0;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.emptyText {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+/* ===== 地址表单弹窗 ===== */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background: linear-gradient(175deg, #0b1a35, #111e41);
+  border: 1px solid rgba(72, 153, 246, 0.4);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  width: 600px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  padding: 32px;
+}
+
+.modalTitle {
+  font-size: 22px;
+  font-weight: 500;
+  color: #fff;
+  margin: 0 0 24px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formGroupFull {
+  composes: formGroup;
+  grid-column: 1 / -1;
+}
+
+.formLabel {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.formRequired {
+  color: #ff6b6b;
+  margin-left: 2px;
+}
+
+.formInput {
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.formInput:focus {
+  border-color: rgba(72, 153, 246, 0.6);
+}
+
+.formInput::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.formTextarea {
+  composes: formInput;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.formCheckboxRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+.formCheckbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #489CFF;
+  cursor: pointer;
+}
+
+.formCheckboxLabel {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.formCancelBtn {
+  padding: 10px 28px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.formCancelBtn:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+.formSubmitBtn {
+  padding: 10px 28px;
+  background: linear-gradient(162deg, #4899F6 11%, #2476F2 44%, #4B4BF3 76%);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.formSubmitBtn:hover {
+  box-shadow: 0 6px 20px rgba(72, 153, 246, 0.4);
+}
+
+.formSubmitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading */
+.loadingState {
+  text-align: center;
+  padding: 60px 0;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(72, 153, 246, 0.2);
+  border-top-color: #489CFF;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

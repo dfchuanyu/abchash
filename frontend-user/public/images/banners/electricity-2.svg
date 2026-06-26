@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1a33"/>
+      <stop offset="50%" style="stop-color:#1a2d5a"/>
+      <stop offset="100%" style="stop-color:#0a1628"/>
+    </linearGradient>
+    <linearGradient id="text2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4ecdc4"/>
+      <stop offset="100%" style="stop-color:#489CFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg2)"/>
+  <circle cx="900" cy="200" r="140" fill="rgba(78,205,196,0.06)"/>
+  <circle cx="300" cy="80" r="100" fill="rgba(72,153,246,0.06)"/>
+  <text x="600" y="140" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="url(#text2)">¨P}ËE<Ì¹— $10</text>
+  <text x="600" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="rgba(255,255,255,0.6)">«^þ¥}Ë–!E<sï·—V±</text>
+</svg>

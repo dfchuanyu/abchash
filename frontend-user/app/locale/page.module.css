@@ -1,0 +1,3016 @@
+.page {
+  padding-top: 80px;
+}
+
+.divider {
+  position: relative;
+  /* 整个背景设为极深的黑色，作为底色 */
+  background: #02040a;
+  overflow: hidden;
+  padding-bottom: 100px;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background: linear-gradient(
+    100deg, 
+    #02040a 0%, 
+    #02040a 25%, 
+    rgba(22, 42, 77, 0.8) 45%, 
+    rgba(30, 58, 105, 0.9) 50%, 
+    rgba(22, 42, 77, 0.8) 55%, 
+    #02040a 75%, 
+    #02040a 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 在亮带中间增加更核心的发光感和紫色氛围 */
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    /* 右上角的紫色光晕 */
+    radial-gradient(circle at 80% 15%, rgba(139, 92, 246, 0.25) 0%, transparent 40%),
+    /* 中间亮带的核心发光感 */
+    radial-gradient(ellipse at 50% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 60%),
+    /* 左下角的深蓝色光晕 */
+    radial-gradient(circle at 20% 85%, rgba(37, 99, 235, 0.1) 0%, transparent 40%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.about, .mining, .miners, .analysis, .trading, .news, .faq {
+  position: relative;
+  z-index: 5;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #050a14;
+}
+
+.heroBackground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.heroGlow1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse 60% 80% at 15% 30%, rgba(30, 120, 140, 0.35) 0%, transparent 60%);
+}
+
+.heroGlow2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse 50% 60% at 75% 60%, rgba(50, 80, 180, 0.2) 0%, transparent 55%);
+}
+
+.heroGlow3 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse 40% 50% at 50% 100%, rgba(20, 60, 100, 0.25) 0%, transparent 50%);
+}
+
+.heroContent {
+  position: relative;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 3;
+  max-width: 580px;
+}
+
+.heroHeader {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 180px;
+}
+
+.heroLogo {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  white-space: nowrap;
+  gap: 16px;
+  position: absolute;
+  left: -80px;
+  top: 80%;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.heroLogoImage {
+  height: 300px;
+  width: auto;
+  object-fit: contain;
+  filter: blur(8px) opacity(0.6) brightness(1.2);
+  mix-blend-mode: screen;
+}
+
+.heroLogo2Image {
+  height: 252px;
+  width: auto;
+  object-fit: contain;
+}
+
+.heroTitle {
+  font-size: 85px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff 0%, #3B82F6 50%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin: 0;
+  margin-left: 100px;
+  position: relative;
+  z-index: 2;
+}
+
+.heroSubtitle {
+  display: flex;
+  align-items: stretch;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3.5px);
+  -webkit-backdrop-filter: blur(3.5px);
+  border: 2px solid #FFFFFF4D;
+  border-radius: 46px;
+  padding: 0;
+  width: 700px;
+  height: 92px;
+  margin-left: 100px;
+  margin-top: -30px;
+}
+
+.heroSubtitleContent {
+  padding: 16px 40px 16px 40px;
+}
+
+.heroTagline {
+  color: #c1d7f0;
+  font-size: 16px;
+  margin: 0 0 4px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.heroSlogan {
+  color: #f9fcff;
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.heroButtons {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  margin-left: 100px;
+}
+
+.primaryButton {
+  width: 200px;
+  height: 52px;
+  line-height: 52px;
+  text-align: center;
+  background: rgba(51, 51, 51, 0.42);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border: none;
+  border-radius: 50px;
+  color: #c1d7f0;
+  font-size: 16px;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.primaryButton:hover {
+  transform: translateY(-2px);
+  background: rgba(51, 51, 51, 0.6);
+  color: #c1d7f0;
+}
+
+.secondaryButton {
+  width: 200px;
+  height: 52px;
+  line-height: 52px;
+  text-align: center;
+  background: linear-gradient(165deg, rgb(72, 153, 246) 11%, rgb(36, 118, 242) 44%, rgb(75, 75, 243) 76%);
+  border: none;
+  border-radius: 50px;
+  color: #c1d7f0;
+  font-size: 16px;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.secondaryButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4);
+  color: #c1d7f0;
+}
+
+.heroRight {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 55%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+
+.heroImage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.heroMinerImage {
+  object-fit: cover;
+  object-position: right center;
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 15%, rgba(0,0,0,0.8) 35%, black 50%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 15%, rgba(0,0,0,0.8) 35%, black 50%);
+}
+
+.minerImageWrapper {
+  position: relative;
+}
+
+.minerPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.minerBox {
+  width: 300px;
+  height: 250px;
+  background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 
+    0 0 60px rgba(59, 130, 246, 0.2),
+    inset 0 0 30px rgba(59, 130, 246, 0.1);
+}
+
+/* Section Title */
+.sectionTitle {
+  font-size: 42px;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 48px;
+  background: linear-gradient(180deg, #fff 37.5%, #aab7db 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 1px -2px 3px rgba(16, 23, 44, 0.48);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* About Section */
+.about {
+  padding: 80px 40px 0 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.aboutContainer {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+}
+
+.aboutLeft {
+  position: relative;
+}
+
+.aboutBg1 {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  width: 220px;
+  height: 220px;
+  z-index: 1;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.aboutRight {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.aboutBg2 {
+  position: absolute;
+  top: 65%;
+  left: 65%;
+  transform: translate(-50%, -50%);
+  width: 150%;
+  height: 130%;
+  z-index: 1;
+  opacity: 0.8;
+  /*filter: blur(15px);*/
+  pointer-events: none;
+}
+
+.aboutContent {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.aboutCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 20px;
+  background: transparent;
+  border: none;
+  overflow: visible;
+}
+
+.mainFeatureCard {
+  position: relative;
+  z-index: 3;
+  width: 385px;
+  padding: 30px;
+  background: linear-gradient(180deg, #57C1FF 0%, #2A54FF 100%);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(42, 84, 255, 0.3);
+}
+
+.mainFeatureCard h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.mainFeatureCard p {
+  font-size: 13px;
+  color: #1a1a1a;
+  line-height: 1.6;
+  opacity: 0.9;
+  text-align: left;
+}
+
+.subFeatureCard {
+  position: relative;
+  z-index: 2;
+  margin-left: -60px;
+  transform: perspective(1200px) rotateY(-25deg);
+  transition: all 0.3s ease;
+}
+
+.subFeatureInner {
+  width: 360px;
+  padding: 30px 25px 30px 42px;
+  border: 1.5px solid #2A54FF;
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.subFeatureInner h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.subFeatureInner p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  text-align: left;
+}
+
+.aboutBadge {
+  display: inline-block;
+  padding: 8px 16px;
+  background: rgba(59, 130, 246, 0.2);
+  border-radius: 20px;
+  font-size: 14px;
+  color: #3B82F6;
+}
+
+.aboutFeatures {
+  text-align: center;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.aboutFeatures h3 {
+  color: #4facfe;
+  font-size: 32px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-align: right;
+  width: 450px;
+}
+
+.aboutFeatures p {
+  color: #fff;
+  font-size: 20px;
+  line-height: 1.6;
+  width: 450px;
+  margin-bottom: 15px;
+  text-align: right;
+}
+
+.aboutFeatures img {
+  margin-left: 131px;
+  margin-top: 50px;
+}
+
+/* Mining Section */
+.mining {
+  padding: 40px 40px 80px 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.miningContent {
+  width: 100%;
+  padding: 60px 0;
+  background: rgba(13, 19, 33, 0.4);
+  border-radius: 24px;
+  backdrop-filter: blur(10px);
+}
+
+.miningSteps {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 60px;
+  position: relative;
+  background: linear-gradient(180deg, rgba(86,86,86,0.13) 0%, rgba(0,0,0,0.13) 100%);
+  backdrop-filter: blur(4px);
+  border-radius: 16px;
+  border: none;
+  padding: 40px;
+  position: relative;
+}
+
+.stepItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.stepTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 20px;
+  white-space: nowrap;
+}
+
+.stepDotContainer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.stepDot {
+  width: 12px;
+  height: 12px;
+  background: #2A54FF;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #2A54FF, 0 0 5px #fff;
+  z-index: 2;
+}
+
+.stepLine {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 1px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.3);
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.stepItem:last-child .stepLine {
+  display: none;
+}
+
+.stepItemWithBg {
+  position: relative;
+}
+
+.stepItemWithBg::before {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  right: 60px;
+  width: 160px;
+  height: 160px;
+  background-image: url('/images/first/step-miner.png');
+  background-repeat: no-repeat;
+  background-position: bottom right;
+  background-size: contain;
+  opacity: 0.5;
+  filter: blur(2px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.stepDesc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  line-height: 1.6;
+  max-width: 180px;
+  position: relative;
+}
+
+.stepDeco {
+  position: absolute;
+  top: -20px;
+  right: -80px;
+  width: 120px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.calculator {
+  background: linear-gradient(180deg, rgba(86,86,86,0.13) 0%, rgba(0,0,0,0.13) 100%);
+  backdrop-filter: blur(4px);
+  border-radius: 16px;
+  border: none;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.calculator::before,
+.calculator::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(72, 153, 246, 0.6), rgba(75, 75, 243, 0.6), transparent);
+}
+
+.calculator::before {
+  top: 0;
+}
+
+.calculator::after {
+  bottom: 0;
+}
+
+.calculator h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  background: linear-gradient(180deg, #fff 16.67%, #aab7db 79.57%, #7588bc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  text-shadow: 1px -2px 3px rgba(16, 23, 44, 0.48);
+}
+
+.calcForm {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+.calcField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.calcField label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.calcSelect {
+  padding: 8px 12px;
+  height: 36px;
+  background: rgba(211, 211, 211, 0.2);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='white' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+.calcSelect option {
+  background: #1A1F35;
+}
+
+.calcCounter {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 36px;
+  background: rgba(211, 211, 211, 0.2);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  padding: 5px 8px;
+  width: fit-content;
+}
+
+.calcCounter button {
+  width: 56px;
+  height: 26px;
+  border: none;
+  border-radius: 24px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.calcCounter button:first-child {
+  background: rgba(213, 213, 213, 0.75);
+  backdrop-filter: blur(2px);
+  color: #333;
+}
+
+.calcCounter button:last-child {
+  background: rgba(70, 134, 255, 0.9);
+  backdrop-filter: blur(2px);
+  color: #fff;
+}
+
+.calcCounter button:first-child:hover {
+  background: rgba(213, 213, 213, 0.9);
+}
+
+.calcCounter button:last-child:hover {
+  background: rgba(70, 134, 255, 1);
+}
+
+.calcCounter span {
+  font-size: 14px;
+  color: #fff;
+  min-width: 32px;
+  text-align: center;
+}
+
+.calcButton {
+  padding: 8px 24px;
+  height: 34px;
+  background: linear-gradient(167deg, rgb(72, 153, 246) 11%, rgb(36, 118, 242) 44%, rgb(75, 75, 243) 76%);
+  border: none;
+  border-radius: 50px;
+  color: #c1d7f0;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 160px;
+  margin: 20px auto 0;
+  display: block;
+}
+
+.calcButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+  color: #fff;
+}
+
+.calcResult {
+  margin-top: 16px;
+  text-align: center;
+  min-height: 90px;
+}
+
+.calcResult > span {
+  display: block;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 4px;
+}
+
+.calcProfit {
+  font-size: 34px;
+  font-weight: 700;
+  color: #21f8ff;
+  text-shadow: 1px 2px 6px rgba(95, 194, 255, 0.45);
+  line-height: 1.2;
+}
+
+.calcProfitCurrency {
+  display: inline;
+  font-size: 20px;
+  font-weight: 700;
+  color: #21f8ff;
+  text-shadow: 1px 2px 6px rgba(95, 194, 255, 0.45);
+}
+
+.calcBreakdown {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  justify-content: center;
+}
+
+.calcButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.calcImage {
+  position: absolute;
+  right: -20px;
+  top: 60%;
+  transform: translateY(-40%);
+  width: 206px;
+  height: 206px;
+  pointer-events: none;
+}
+
+/* Miners Section */
+.miners {
+  padding: 0 40px 0 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.minersGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.minerCard {
+  position: relative;
+  border-radius: 12px;
+  min-height: 380px;
+  padding: 24px;
+  transition: all 0.3s;
+  overflow: hidden;
+  background: rgba(13, 19, 33, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(62, 172, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.minerCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(62, 172, 255, 0.5);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.minerCardLink {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.minerCardHeader {
+  margin-bottom: 16px;
+}
+
+.minerCardHeader h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Specs row */
+.minerSpecsRow {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.specItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.specValue {
+  font-size: 18px;
+  font-weight: 600;
+  color: #00ffa3;
+  font-family: 'Poppins', sans-serif;
+}
+
+.specLabel {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Main Content */
+.minerMainContent {
+  display: flex;
+  gap: 16px;
+  flex: 1;
+  align-items: center;
+}
+
+.minerImageWrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.minerProductImage {
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+  object-fit: contain;
+}
+
+.minerPriceInfo {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.priceRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.priceLabel {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.priceAmount {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.currencySymbol {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ff9d66;
+}
+
+.amountText {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ff9d66;
+  font-family: 'Poppins', sans-serif;
+}
+
+.unitText {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-left: 4px;
+}
+
+.unitPriceText {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 2px;
+}
+
+.hostingPrice {
+  display: flex;
+  align-items: center;
+}
+
+.hostingAmount {
+  font-size: 18px;
+  font-weight: 600;
+  color: #3dd9ff;
+}
+
+.hostingDaily {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 2px;
+}
+
+.shippingInfo {
+  margin-top: 4px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.shippingDate {
+  color: #3dd9ff;
+  font-weight: 600;
+}
+
+/* All Miners button */
+.allMinersWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.allMinersButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 48px;
+  background: linear-gradient(169deg, rgb(72, 153, 246) 11%, rgb(36, 118, 242) 44%, rgb(75, 75, 243) 76%);
+  border: none;
+  border-radius: 26px 6px 26px 6px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  height: 42px;
+}
+
+.allMinersButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+}
+
+.allMinersArrow {
+  transition: transform 0.3s ease;
+}
+
+/* Skeleton loading */
+.minerCardSkeleton {
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.skeletonHeader,
+.skeletonSpecs,
+.skeletonImage,
+.skeletonPrice,
+.skeletonButton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+.skeletonHeader {
+  height: 28px;
+  width: 60%;
+  margin-bottom: 16px;
+}
+
+.skeletonSpecs {
+  height: 69px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.skeletonImage {
+  height: 180px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.skeletonPrice {
+  height: 40px;
+  width: 50%;
+  margin-bottom: 16px;
+}
+
+.skeletonButton {
+  height: 44px;
+  width: 100%;
+}
+
+/* Empty miners state */
+.emptyMiners {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+}
+
+/* Analysis Section */
+.analysis {
+  padding: 80px 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.analysisContent {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  background: linear-gradient(180deg, rgba(86,86,86,0.13) 0%, rgba(0,0,0,0.13) 100%);
+  backdrop-filter: blur(4px);
+  border-radius: 16px;
+  border: none;
+  padding: 40px;
+  position: relative;
+}
+
+.analysisContent::before,
+.analysisContent::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(72, 153, 246, 0.6), rgba(75, 75, 243, 0.6), transparent);
+}
+
+.analysisContent::before {
+  top: 0;
+}
+
+.analysisContent::after {
+  bottom: 0;
+}
+
+.analysisChart {
+  position: relative;
+}
+
+.chartHeader {
+  margin-bottom: 24px;
+}
+
+.chartLabel {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.chartLabel strong {
+  color: #21f8ff;
+  font-size: 28px;
+  margin-left: 12px;
+  text-shadow: 1px 2px 6px rgba(95, 194, 255, 0.45);
+}
+
+.chartBars {
+  display: flex;
+  gap: 60px;
+  height: 200px;
+  align-items: flex-end;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chartBar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 80px;
+}
+
+.barFill {
+  width: 100%;
+  background: linear-gradient(180deg, #3B82F6 0%, #1e3a8a 100%);
+  border-radius: 4px 4px 0 0;
+  min-height: 10px;
+  transition: height 0.4s ease;
+}
+
+.chartBar > span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+.barValue {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.barSubValue {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.chartNote {
+  margin-top: 24px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.6;
+}
+
+.analysisSliders {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+
+.analysisSliders h3 {
+  font-size: 18px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  margin: 0;
+}
+
+.sliderGroup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sliderCoin {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coinIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.3));
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.sliderControl {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sliderPrice {
+  font-size: 28px;
+  font-weight: 700;
+  color: #21f8ff;
+  text-shadow: 1px 2px 6px rgba(95, 194, 255, 0.45);
+  text-align: center;
+}
+
+.rangeSlider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.3), rgba(59, 130, 246, 0.6));
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+.rangeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+  border: 2px solid #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.5);
+}
+
+.rangeSlider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+  border: 2px solid #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.5);
+}
+
+/* Trading Section */
+.trading {
+  padding: 80px 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.tradingContent {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+}
+
+.tradingIntro {
+  background: linear-gradient(135deg, #1A1F35 0%, #0D1321 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 32px;
+}
+
+.tradingLogo {
+  margin-bottom: 24px;
+}
+
+.tradingLogo > span {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.tradingBrand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tradingIntro p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.8;
+}
+
+.tradingGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.tradingCard {
+  background: linear-gradient(135deg, #1A1F35 0%, #0D1321 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.tradingCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.tradingCardImage {
+  height: 140px;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tradingImagePlaceholder {
+  width: 100px;
+  height: 80px;
+  background: linear-gradient(135deg, #334155 0%, #1E293B 100%);
+  border-radius: 6px;
+}
+
+.tradingCardInfo {
+  padding: 16px;
+}
+
+.tradingCardInfo h4 {
+  font-size: 14px;
+  color: #fff;
+  margin: 0 0 8px;
+}
+
+.tradingSpecs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.tradingSpecs span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.tradingPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.priceLabel {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.tradingPrice .priceValue {
+  font-size: 18px;
+  color: #F59E0B;
+}
+
+/* News Section */
+.news {
+  padding: 80px 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.newsTabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.newsTabs span {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.newsTab,
+.newsTabActive {
+  background: none;
+  border: none;
+  font-size: 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.newsTab {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.newsTabActive {
+  color: #fff;
+}
+
+.newsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.newsCard {
+  background: rgba(42, 63, 131, 0.4);
+  border-radius: 8px;
+  border: none;
+  overflow: hidden;
+  transition: all 0.3s;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.newsCard:hover {
+  transform: translateY(-4px);
+  background: rgba(42, 63, 131, 0.6);
+}
+
+.newsImage {
+  width: 100%;
+  aspect-ratio: 301 / 198;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.newsCardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.newsCard p {
+  padding: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  text-align: left;
+  width: 100%;
+  text-indent: 20px;
+}
+
+/* FAQ Section */
+.faq {
+  padding: 0 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.faqList {
+  
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+
+.faqItem {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.faqItem:last-child {
+  border-bottom: none;
+}
+
+.faqItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.faqHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+}
+
+.faqQuestion {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+}
+
+.faqArrow {
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.5);
+  transition: transform 0.3s ease;
+}
+
+.faqArrowOpen {
+  transform: rotate(180deg);
+}
+
+.faqAnswerWrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0, 1, 0, 1);
+}
+
+.faqItemOpen .faqAnswerWrapper {
+  max-height: 500px;
+  transition: all 0.3s cubic-bezier(1, 0, 1, 0);
+}
+
+.faqAnswer {
+  padding: 0 32px 24px 32px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.8;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .minersGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .minerCard {
+    height: auto;
+    min-height: 360px;
+  }
+
+  .tradingGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Hero */
+  .hero {
+    min-height: 480px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px 40px;
+  }
+
+  .heroContent {
+    text-align: center;
+    justify-content: center;
+    padding: 0 20px;
+  }
+
+  .heroLeft {
+    align-items: center;
+    max-width: 100%;
+    gap: 12px;
+  }
+
+  .heroRight {
+    display: none;
+  }
+
+  .heroHeader {
+    height: auto;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .heroLogo {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    gap: 12px;
+  }
+
+  .heroLogoImage {
+    height: 180px;
+    filter: blur(4px) opacity(0.4) brightness(1.1);
+  }
+
+  .heroLogo2Image {
+    height: 150px;
+  }
+
+  .heroTitle {
+    font-size: 56px;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .heroSubtitle {
+    width: auto;
+    max-width: 520px;
+    height: auto;
+    min-height: 80px;
+    margin-left: 0;
+    margin-top: 8px;
+    padding: 16px 24px;
+  }
+
+  .heroSubtitleContent {
+    padding: 0;
+  }
+
+  .heroTagline {
+    font-size: 15px;
+  }
+
+  .heroSlogan {
+    font-size: 18px;
+  }
+
+  .heroButtons {
+    margin-left: 0;
+    margin-top: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Sections */
+  .sectionTitle {
+    font-size: 32px;
+    margin-bottom: 32px;
+  }
+
+  .miningContent {
+    grid-template-columns: 1fr;
+  }
+
+  .aboutContent {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .analysisContent {
+    grid-template-columns: 1fr;
+  }
+
+  .tradingContent {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Hero */
+  .hero {
+    min-height: 400px;
+    padding: 80px 16px 30px;
+  }
+
+  .heroContent {
+    padding: 0 12px;
+  }
+
+  .heroLogoImage {
+    height: 120px;
+  }
+
+  .heroLogo2Image {
+    height: 100px;
+  }
+
+  .heroTitle {
+    font-size: 38px;
+    margin-left: 0;
+  }
+
+  .heroSubtitle {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: auto;
+    border-radius: 24px;
+    padding: 14px 20px;
+    margin-top: 6px;
+  }
+
+  .heroSubtitleContent {
+    padding: 0;
+  }
+
+  .heroTagline {
+    font-size: 14px;
+  }
+
+  .heroSlogan {
+    font-size: 16px;
+  }
+
+  .heroButtons {
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 160px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 14px;
+  }
+
+  /* Sections */
+  .sectionTitle {
+    font-size: 26px;
+    margin-bottom: 24px;
+  }
+
+  .about {
+    padding: 60px 20px 0 20px;
+  }
+
+  .aboutCard {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .mainFeatureCard {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .subFeatureCard {
+    margin-left: 0;
+    margin-top: -20px;
+    transform: none;
+  }
+
+  .subFeatureInner {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .aboutBg1 {
+    display: none;
+  }
+
+  .aboutBg2 {
+    display: none;
+  }
+
+  .aboutFeatures h3 {
+    width: auto;
+    font-size: 26px;
+    text-align: center;
+  }
+
+  .aboutFeatures p {
+    width: auto;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .aboutFeatures img {
+    margin-left: 0;
+    max-width: 200px;
+  }
+
+  /* Mining */
+  .mining {
+    padding: 40px 20px 60px 20px;
+  }
+
+  .miningSteps {
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+    align-items: flex-start;
+  }
+
+  .stepItem {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .stepTitle {
+    font-size: 14px;
+    margin-bottom: 0;
+    min-width: 70px;
+  }
+
+  .stepDotContainer {
+    width: auto;
+    margin-bottom: 0;
+  }
+
+  .stepDot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .stepLine {
+    display: none;
+  }
+
+  .stepDesc {
+    font-size: 13px;
+    max-width: none;
+    text-align: left;
+  }
+
+  .stepItemWithBg::before {
+    display: none;
+  }
+
+  /* Miners */
+  .miners {
+    padding: 0 20px;
+  }
+
+  .minersGrid {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin: 0 auto;
+    gap: 20px;
+  }
+
+  .minerCard {
+    height: auto;
+    min-height: auto;
+    padding: 16px;
+  }
+
+  .minerCardHeader h3 {
+    font-size: 20px;
+  }
+
+  .minerSpecsRow {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .specValue {
+    font-size: 15px;
+  }
+
+  .specLabel {
+    font-size: 11px;
+  }
+
+  .minerMainContent {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .minerImageWrapper {
+    width: 140px;
+    margin: 0 auto;
+  }
+
+  .minerProductImage {
+    max-height: 140px;
+  }
+
+  .minerPriceInfo {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .priceRow {
+    align-items: center;
+  }
+
+  .amountText {
+    font-size: 22px;
+  }
+
+  .hostingAmount {
+    font-size: 16px;
+  }
+
+  .allMinersWrap {
+    margin-top: 28px;
+  }
+
+  .allMinersButton {
+    padding: 8px 32px;
+    font-size: 14px;
+    height: 38px;
+  }
+
+  /* Trading */
+  .tradingGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* News */
+  .news {
+    padding: 40px 20px;
+  }
+
+  .newsGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .newsTab,
+  .newsTabActive {
+    font-size: 18px;
+  }
+
+  .newsCard p {
+    font-size: 13px;
+  }
+
+  /* FAQ */
+  .faq {
+    padding: 0 20px;
+  }
+
+  .faqHeader {
+    padding: 14px 20px;
+  }
+
+  .faqQuestion {
+    font-size: 14px;
+  }
+
+  .faqAnswer {
+    padding: 0 20px 16px 20px;
+    font-size: 13px;
+  }
+
+  /* Calc */
+  .calculator {
+    padding: 20px;
+  }
+
+  .calcForm {
+    flex-direction: column;
+  }
+
+  /* Analysis */
+  .analysis {
+    padding: 40px 20px;
+  }
+
+  .analysisContent {
+    padding: 24px;
+  }
+
+  .chartBars {
+    gap: 30px;
+    height: 150px;
+  }
+
+  /* Steps fallbacks */
+  .stepsContent {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stepsHeader {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Hero further compact */
+  .hero {
+    min-height: 360px;
+    padding: 70px 12px 24px;
+  }
+
+  .heroContent {
+    padding: 0 8px;
+  }
+
+  .heroLogoImage {
+    height: 90px;
+  }
+
+  .heroLogo2Image {
+    height: 72px;
+  }
+
+  .heroTitle {
+    font-size: 30px;
+  }
+
+  .heroSubtitle {
+    padding: 12px 16px;
+    border-radius: 20px;
+  }
+
+  .heroTagline {
+    font-size: 13px;
+  }
+
+  .heroSlogan {
+    font-size: 15px;
+  }
+
+  .heroButtons {
+    gap: 8px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 140px;
+    height: 40px;
+    line-height: 40px;
+    font-size: 13px;
+  }
+
+  /* Sections */
+  .sectionTitle {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .about {
+    padding: 40px 16px 0 16px;
+  }
+
+  .mainFeatureCard h3 {
+    font-size: 16px;
+  }
+
+  .mainFeatureCard p {
+    font-size: 12px;
+  }
+
+  .subFeatureInner h3 {
+    font-size: 16px;
+  }
+
+  .subFeatureInner p {
+    font-size: 13px;
+  }
+
+  .aboutFeatures h3 {
+    font-size: 22px;
+  }
+
+  .aboutFeatures p {
+    font-size: 14px;
+  }
+
+  /* Mining */
+  .mining {
+    padding: 30px 16px 40px 16px;
+  }
+
+  .miningSteps {
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .stepItem {
+    gap: 10px;
+  }
+
+  .stepTitle {
+    font-size: 13px;
+    min-width: 60px;
+  }
+
+  .stepDesc {
+    font-size: 12px;
+  }
+
+  /* Miners */
+  .miners {
+    padding: 0 16px;
+  }
+
+  .minerCard {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .minerCardHeader h3 {
+    font-size: 18px;
+  }
+
+  .minerSpecsRow {
+    padding: 8px 10px;
+  }
+
+  .specValue {
+    font-size: 14px;
+  }
+
+  .specLabel {
+    font-size: 10px;
+  }
+
+  .minerImageWrapper {
+    width: 110px;
+  }
+
+  .minerProductImage {
+    max-height: 110px;
+  }
+
+  .amountText {
+    font-size: 20px;
+  }
+
+  .hostingAmount {
+    font-size: 14px;
+  }
+
+  .allMinersButton {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+
+  /* Trading */
+  .tradingGrid,
+  .newsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  /* News */
+  .news {
+    padding: 30px 16px;
+  }
+
+  .newsTabs {
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .newsTab,
+  .newsTabActive {
+    font-size: 16px;
+  }
+
+  /* FAQ */
+  .faq {
+    padding: 0 16px;
+  }
+
+  .faqHeader {
+    padding: 12px 16px;
+  }
+
+  .faqQuestion {
+    font-size: 13px;
+  }
+
+  .faqAnswer {
+    padding: 0 16px 12px 16px;
+    font-size: 12px;
+  }
+
+  /* analysis */
+  .chartBars {
+    gap: 20px;
+    height: 130px;
+  }
+
+  .stepsContent {
+    grid-template-columns: 1fr;
+  }
+
+  .calcButton {
+    width: 100%;
+    max-width: 200px;
+  }
+}
+
+/* ================================================================
+   v2 — IBM Carbon Design System (activated by ?theme=v2)
+   Complete redesign: layout, typography, spacing, component style.
+   ================================================================ */
+
+/* ---- Global Reset & Container ---- */
+[data-theme="v2"] .page {
+  padding-top: 64px;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #161616;
+  background: #ffffff;
+}
+
+[data-theme="v2"] .divider {
+  background: #f4f4f4;
+  overflow: visible;
+  padding-bottom: 0;
+}
+
+[data-theme="v2"] .divider::before,
+[data-theme="v2"] .divider::after {
+  display: none;
+}
+
+/* z-index: keep sections above removed pseudo-elements */
+[data-theme="v2"] .about,
+[data-theme="v2"] .mining,
+[data-theme="v2"] .miners,
+[data-theme="v2"] .analysis,
+[data-theme="v2"] .trading,
+[data-theme="v2"] .news,
+[data-theme="v2"] .faq {
+  z-index: auto;
+}
+
+/* ---- Section Title ---- */
+[data-theme="v2"] .sectionTitle {
+  font-size: 32px;
+  font-weight: 300;
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: #161616;
+  background: none;
+  -webkit-text-fill-color: #161616;
+  text-align: center;
+  margin-bottom: 64px;
+  letter-spacing: -0.5px;
+}
+
+/* ================================================================
+   HERO — Two-column layout, clean typography, no decoration
+   ================================================================ */
+[data-theme="v2"] .hero {
+  min-height: 520px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+}
+
+[data-theme="v2"] .heroBackground,
+[data-theme="v2"] .heroGlow1,
+[data-theme="v2"] .heroGlow2,
+[data-theme="v2"] .heroGlow3 {
+  display: none;
+}
+
+[data-theme="v2"] .heroContent {
+  max-width: 1312px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+[data-theme="v2"] .heroLeft {
+  max-width: 600px;
+}
+
+[data-theme="v2"] .heroHeader {
+  margin-bottom: 24px;
+}
+
+[data-theme="v2"] .heroLogo {
+  display: none;
+}
+
+[data-theme="v2"] .heroTitle {
+  font-size: 56px;
+  font-weight: 300;
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: #161616;
+  background: none;
+  -webkit-text-fill-color: #161616;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin: 0;
+}
+
+[data-theme="v2"] .heroSubtitle {
+  margin-bottom: 40px;
+  display: block;
+}
+
+[data-theme="v2"] .heroSubtitleLine {
+  width: 32px;
+  height: 2px;
+  background: #0f62fe;
+  margin-bottom: 24px;
+}
+
+[data-theme="v2"] .heroSubtitleContent {
+  display: block;
+}
+
+[data-theme="v2"] .heroTagline {
+  font-size: 18px;
+  font-weight: 400;
+  color: #525252;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+[data-theme="v2"] .heroSlogan {
+  font-size: 20px;
+  font-weight: 400;
+  color: #161616;
+  line-height: 1.5;
+}
+
+[data-theme="v2"] .heroButtons {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+[data-theme="v2"] .primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  background: #0f62fe;
+  border: 2px solid #0f62fe;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'IBM Plex Sans', sans-serif;
+  text-decoration: none;
+  letter-spacing: 0.16px;
+  transition: background 0.11s;
+}
+
+[data-theme="v2"] .primaryButton:hover {
+  background: #0043ce;
+  border-color: #0043ce;
+  transform: none;
+  box-shadow: none;
+}
+
+[data-theme="v2"] .secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  background: transparent;
+  border: 2px solid #161616;
+  color: #161616;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'IBM Plex Sans', sans-serif;
+  text-decoration: none;
+  letter-spacing: 0.16px;
+  transition: all 0.11s;
+}
+
+[data-theme="v2"] .secondaryButton:hover {
+  background: #161616;
+  color: #ffffff;
+  transform: none;
+  box-shadow: none;
+}
+
+[data-theme="v2"] .heroRight {
+  position: relative;
+  height: 400px;
+}
+
+[data-theme="v2"] .heroImage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+[data-theme="v2"] .heroMinerImage {
+  object-fit: contain;
+}
+
+/* ================================================================
+   ABOUT — Clean 2-column grid, flat cards, no bg images
+   ================================================================ */
+[data-theme="v2"] .about {
+  padding: 96px 40px;
+  background: #f4f4f4;
+}
+
+[data-theme="v2"] .aboutContainer {
+  max-width: 1312px;
+  margin: 0 auto;
+}
+
+[data-theme="v2"] .aboutContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+[data-theme="v2"] .aboutLeft,
+[data-theme="v2"] .aboutRight {
+  position: static;
+  width: auto;
+  height: auto;
+}
+
+[data-theme="v2"] .aboutBg1,
+[data-theme="v2"] .aboutBg2 {
+  display: none;
+}
+
+[data-theme="v2"] .aboutCard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+[data-theme="v2"] .mainFeatureCard {
+  background: #161616;
+  padding: 40px;
+  grid-column: 1 / -1;
+}
+
+[data-theme="v2"] .mainFeatureCard h3 {
+  font-size: 24px;
+  font-weight: 400;
+  color: #ffffff;
+  margin-bottom: 16px;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+[data-theme="v2"] .mainFeatureCard p {
+  font-size: 14px;
+  color: #a8a8a8;
+  line-height: 1.6;
+}
+
+[data-theme="v2"] .subFeatureCard {
+  background: #ffffff;
+  padding: 32px;
+  border: none;
+}
+
+[data-theme="v2"] .subFeatureInner {
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+
+[data-theme="v2"] .subFeatureCard h3,
+[data-theme="v2"] .subFeatureInner h3 {
+  font-size: 18px;
+  font-weight: 400;
+  color: #161616;
+  margin-bottom: 8px;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+[data-theme="v2"] .subFeatureCard p,
+[data-theme="v2"] .subFeatureInner p {
+  font-size: 14px;
+  color: #525252;
+  line-height: 1.5;
+}
+
+[data-theme="v2"] .aboutFeatures {
+  background: #ffffff;
+  padding: 40px;
+}
+
+[data-theme="v2"] .aboutFeatures h3 {
+  font-size: 24px;
+  font-weight: 400;
+  color: #161616;
+  margin-bottom: 16px;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+[data-theme="v2"] .aboutFeatures p {
+  font-size: 14px;
+  color: #525252;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+[data-theme="v2"] .aboutFeatures img {
+  max-width: 100%;
+  height: auto;
+}
+
+[data-theme="v2"] .aboutBadge {
+  display: none;
+}
+
+/* ================================================================
+   MINING STEPS — Horizontal numbered flow
+   ================================================================ */
+[data-theme="v2"] .mining {
+  padding: 96px 40px;
+  background: #ffffff;
+}
+
+[data-theme="v2"] .miningContent {
+  max-width: 1312px;
+  margin: 0 auto;
+}
+
+[data-theme="v2"] .miningSteps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 48px;
+}
+
+[data-theme="v2"] .stepItem {
+  padding: 0 24px;
+  border-right: 1px solid #e0e0e0;
+}
+
+[data-theme="v2"] .stepItem:last-child {
+  border-right: none;
+}
+
+[data-theme="v2"] .stepItemWithBg {
+  background: none;
+}
+
+[data-theme="v2"] .stepTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6f6f6f;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  padding-top: 0;
+}
+
+[data-theme="v2"] .stepDotContainer {
+  display: none;
+}
+
+[data-theme="v2"] .stepDesc {
+  font-size: 14px;
+  color: #525252;
+  line-height: 1.6;
+  padding: 0;
+}
+
+/* ================================================================
+   MINER CARDS — Industrial data-card style (Hosted & Rental)
+   ================================================================ */
+[data-theme="v2"] .miners {
+  padding: 96px 40px;
+  background: #f4f4f4;
+}
+
+[data-theme="v2"] .minersGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1312px;
+  margin: 0 auto;
+}
+
+[data-theme="v2"] .minerCard {
+  background: #ffffff;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  transform: none !important;
+  transition: box-shadow 0.11s;
+}
+
+[data-theme="v2"] .minerCard:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transform: none !important;
+}
+
+[data-theme="v2"] .minerCardLink {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  text-decoration: none;
+  color: inherit;
+}
+
+[data-theme="v2"] .minerCardHeader {
+  margin-bottom: 24px;
+}
+
+[data-theme="v2"] .minerCardHeader h3 {
+  font-size: 20px;
+  font-weight: 400;
+  color: #161616;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+[data-theme="v2"] .minerSpecsRow {
+  display: flex;
+  gap: 32px;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+[data-theme="v2"] .specItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+[data-theme="v2"] .specValue {
+  font-size: 14px;
+  font-weight: 600;
+  color: #161616;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+[data-theme="v2"] .specLabel {
+  font-size: 11px;
+  font-weight: 400;
+  color: #6f6f6f;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+[data-theme="v2"] .minerMainContent {
+  display: flex;
+  gap: 24px;
+}
+
+[data-theme="v2"] .minerImageWrapper {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="v2"] .minerProductImage {
+  object-fit: contain;
+}
+
+[data-theme="v2"] .minerPriceInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+
+[data-theme="v2"] .priceRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+[data-theme="v2"] .priceLabel {
+  font-size: 11px;
+  font-weight: 400;
+  color: #6f6f6f;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+[data-theme="v2"] .priceAmount {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+[data-theme="v2"] .currencySymbol {
+  font-size: 14px;
+  font-weight: 400;
+  color: #161616;
+}
+
+[data-theme="v2"] .amountText {
+  font-size: 24px;
+  font-weight: 400;
+  color: #161616;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+[data-theme="v2"] .unitText {
+  font-size: 12px;
+  color: #6f6f6f;
+  font-weight: 400;
+}
+
+[data-theme="v2"] .hostingPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+[data-theme="v2"] .hostingAmount {
+  font-size: 14px;
+  color: #161616;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+[data-theme="v2"] .hostingDaily {
+  font-size: 12px;
+  color: #6f6f6f;
+}
+
+/* ---- All Miners Button ---- */
+[data-theme="v2"] .allMinersWrap {
+  text-align: center;
+  margin-top: 48px;
+}
+
+[data-theme="v2"] .allMinersButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f62fe;
+  font-family: 'IBM Plex Sans', sans-serif;
+  text-decoration: none;
+  border: 2px solid #0f62fe;
+  transition: all 0.11s;
+}
+
+[data-theme="v2"] .allMinersButton:hover {
+  background: #0f62fe;
+  color: #ffffff;
+}
+
+[data-theme="v2"] .allMinersArrow {
+  margin-left: 8px;
+}
+
+/* ================================================================
+   NEWS / MINE INFO — Clean image grid
+   ================================================================ */
+[data-theme="v2"] .news {
+  padding: 96px 40px;
+  background: #ffffff;
+}
+
+[data-theme="v2"] .newsTabs {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+[data-theme="v2"] .newsTabActive {
+  font-size: 32px;
+  font-weight: 300;
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: #161616;
+  background: none;
+  border: none;
+}
+
+[data-theme="v2"] .newsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1312px;
+  margin: 0 auto;
+}
+
+[data-theme="v2"] .newsCard {
+  border: none;
+}
+
+[data-theme="v2"] .newsCard p {
+  font-size: 16px;
+  font-weight: 400;
+  color: #161616;
+  margin-top: 16px;
+}
+
+[data-theme="v2"] .newsImage {
+  overflow: hidden;
+}
+
+[data-theme="v2"] .newsCardImage {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ================================================================
+   FAQ — Clean accordion with dividers
+   ================================================================ */
+[data-theme="v2"] .faq {
+  padding: 96px 40px;
+  background: #f4f4f4;
+}
+
+[data-theme="v2"] .faqList {
+  max-width: 768px;
+  margin: 0 auto;
+}
+
+[data-theme="v2"] .faqItem {
+  border-bottom: 1px solid #e0e0e0;
+  background: transparent;
+  cursor: pointer;
+}
+
+[data-theme="v2"] .faqItem:first-child {
+  border-top: 1px solid #e0e0e0;
+}
+
+[data-theme="v2"] .faqHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+}
+
+[data-theme="v2"] .faqQuestion {
+  font-size: 16px;
+  font-weight: 400;
+  color: #161616;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+[data-theme="v2"] .faqArrow {
+  font-size: 12px;
+  color: #6f6f6f;
+  transition: transform 0.11s;
+}
+
+[data-theme="v2"] .faqArrowOpen {
+  transform: rotate(180deg);
+}
+
+[data-theme="v2"] .faqAnswerWrapper {
+  overflow: hidden;
+}
+
+[data-theme="v2"] .faqAnswer {
+  font-size: 14px;
+  color: #525252;
+  line-height: 1.7;
+  padding: 0 0 24px 0;
+}
+
+/* ================================================================
+   SKELETON / EMPTY / LOADING
+   ================================================================ */
+[data-theme="v2"] .minerCardSkeleton {
+  background: #ffffff;
+  border: none;
+}
+
+[data-theme="v2"] .skeletonHeader {
+  background: #f4f4f4;
+  height: 24px;
+  width: 60%;
+  margin-bottom: 12px;
+}
+
+[data-theme="v2"] .skeletonSpecs {
+  background: #f4f4f4;
+  height: 14px;
+  width: 80%;
+  margin-bottom: 8px;
+}
+
+[data-theme="v2"] .skeletonImage {
+  background: #f4f4f4;
+  width: 120px;
+  height: 120px;
+}
+
+[data-theme="v2"] .skeletonPrice {
+  background: #f4f4f4;
+  height: 32px;
+  width: 50%;
+  margin-bottom: 8px;
+}
+
+[data-theme="v2"] .skeletonButton {
+  background: #f4f4f4;
+  height: 48px;
+  width: 100%;
+}
+
+[data-theme="v2"] .emptyMiners {
+  color: #a8a8a8;
+  font-size: 16px;
+  font-weight: 300;
+  text-align: center;
+  padding: 80px 0;
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 1024px) {
+  [data-theme="v2"] .heroContent {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  [data-theme="v2"] .heroRight {
+    height: 300px;
+  }
+
+  [data-theme="v2"] .aboutContent {
+    grid-template-columns: 1fr;
+  }
+
+  [data-theme="v2"] .aboutCard {
+    grid-template-columns: 1fr;
+  }
+
+  [data-theme="v2"] .miningSteps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  [data-theme="v2"] .miningSteps .stepItem:nth-child(2) {
+    border-right: none;
+  }
+
+  [data-theme="v2"] .minersGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  [data-theme="v2"] .newsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  [data-theme="v2"] .minerImageWrapper {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  [data-theme="v2"] .heroTitle {
+    font-size: 36px;
+  }
+
+  [data-theme="v2"] .hero {
+    min-height: auto;
+    padding: 48px 16px;
+  }
+
+  [data-theme="v2"] .about,
+  [data-theme="v2"] .mining,
+  [data-theme="v2"] .miners,
+  [data-theme="v2"] .news,
+  [data-theme="v2"] .faq {
+    padding: 64px 16px;
+  }
+
+  [data-theme="v2"] .miningSteps {
+    grid-template-columns: 1fr;
+  }
+
+  [data-theme="v2"] .miningSteps .stepItem {
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 16px 0;
+  }
+
+  [data-theme="v2"] .minersGrid {
+    grid-template-columns: 1fr;
+  }
+
+  [data-theme="v2"] .newsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  [data-theme="v2"] .sectionTitle {
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+}

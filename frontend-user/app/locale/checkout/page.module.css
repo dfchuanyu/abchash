@@ -1,0 +1,328 @@
+.page {
+  min-height: 100vh;
+  background: #0a1628;
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px 80px;
+}
+
+.checkoutCard {
+  width: 100%;
+  max-width: 640px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 24px;
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.sectionTitle {
+  font-size: 14px;
+  color: #999;
+  margin: 0 0 12px;
+  font-weight: 500;
+}
+
+/* Miner Summary */
+.minerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.minerName {
+  font-size: 16px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.minerQty {
+  color: #619EFF;
+  font-weight: 600;
+}
+
+.minerMeta {
+  font-size: 13px;
+  color: #999;
+  margin-top: 4px;
+  display: flex;
+  gap: 16px;
+}
+
+/* Day Selector */
+.daySelector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dayOption {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #999;
+  border-radius: 20px;
+  padding: 6px 18px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.dayOption:hover {
+  border-color: rgba(90, 150, 255, 0.5);
+  color: #fff;
+}
+
+.dayOptionActive {
+  background: rgba(90, 150, 255, 0.2);
+  border-color: rgba(90, 150, 255, 0.8);
+  color: #619EFF;
+}
+
+.elecCalc {
+  font-size: 12px;
+  color: #666;
+  margin-top: 8px;
+}
+
+/* Cost Breakdown */
+.costRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.costTotal {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 8px;
+  padding-top: 12px;
+  font-size: 16px;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Payment Methods */
+.methodList {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.methodOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  cursor: pointer;
+  color: #ccc;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.methodOptionActive {
+  border-color: rgba(90, 150, 255, 0.8);
+  background: rgba(90, 150, 255, 0.1);
+  color: #619EFF;
+}
+
+.methodOption input {
+  accent-color: #619EFF;
+}
+
+.methodName {
+  font-weight: 500;
+}
+
+/* Network Selector */
+.networkList {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.networkOption {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #999;
+  border-radius: 4px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.networkOption:hover {
+  border-color: rgba(90, 150, 255, 0.4);
+  color: #ccc;
+}
+
+.networkOptionActive {
+  border-color: rgba(90, 150, 255, 0.6);
+  color: #619EFF;
+  background: rgba(90, 150, 255, 0.08);
+}
+
+/* Payment Error */
+.paymentError {
+  background: rgba(255, 77, 79, 0.1);
+  border: 1px solid rgba(255, 77, 79, 0.3);
+  border-radius: 8px;
+  padding: 12px;
+  color: #ff4d4f;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* Confirm Button */
+.confirmBtn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4FC3F7, #619EFF);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.confirmBtn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.confirmBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Loading / Error */
+.loading,
+.error {
+  padding: 40px;
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+}
+
+/* Payment Result */
+.paymentCard {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 32px;
+  text-align: center;
+}
+
+.paymentTitle {
+  font-size: 20px;
+  color: #fff;
+  margin: 0 0 8px;
+}
+
+.paymentAmount {
+  font-size: 28px;
+  color: #4FC3F7;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.paymentMethod {
+  font-size: 13px;
+  color: #999;
+  margin-bottom: 24px;
+}
+
+.qrBox {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.qrPlaceholder {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.addressRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.addressLabel {
+  font-size: 12px;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.addressValue {
+  flex: 1;
+  font-size: 12px;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: monospace;
+}
+
+.copyBtn {
+  background: rgba(90, 150, 255, 0.2);
+  border: none;
+  color: #619EFF;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.paymentDetails {
+  margin-bottom: 20px;
+}
+
+.paymentDetailRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #999;
+  padding: 4px 0;
+}
+
+.backBtn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #999;
+  padding: 8px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.backBtn:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}

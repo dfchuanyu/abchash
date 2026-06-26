@@ -1,0 +1,53 @@
+server:
+  port: 8080
+  mode: debug  # debug, release
+  read_timeout: 30
+  write_timeout: 30
+
+database:
+  driver: mysql
+  host: localhost
+  port: 3306
+  username: root
+  password: root
+  dbname: cloud_platform
+  max_idle: 10
+  max_open: 100
+  show_sql: false  # true 开启 SQL 日志
+
+redis:
+  host: localhost
+  port: 6379
+  password: ""
+  db: 0
+  pool_size: 10
+
+jwt:
+  secret: "change-this-secret-in-production"
+  expire_hour: 24
+  issuer: cloud-platform
+
+log:
+  level: debug  # debug, info, warn, error
+  format: json  # json, console
+  output: stdout  # stdout or file path
+
+rabbitmq:
+  host: localhost
+  port: 5672
+  username: guest
+  password: guest
+  vhost: /
+
+farm_api:
+  base_url: "http://127.0.0.1:8180/api/v1"
+  app_token: "change-this-token-in-production"
+  timeout: 30
+
+s3:
+  region: "us-east-1"
+  bucket: "your-bucket-name"
+  access_key: ""
+  secret_key: ""
+  endpoint: ""         # 留空则使用 AWS 默认，如用 MinIO/R2 可填自定义 endpoint
+  cdn_domain: ""       # CDN 域名，如 https://cdn.example.com，留空则返回 S3 原始 URL

@@ -1,0 +1,218 @@
+# =============================================================================
+# ABCHash 生产部署 - Docker Compose (使用预构建镜像)
+# 使用: docker compose -f docker-compose.production.yml --env-file .env up -d
+# =============================================================================
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: abchash-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+      MYSQL_DATABASE: ${DB_NAME:-cloud_platform}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: abchash-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: abchash-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-guest}
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MGMT_PORT:-15672}:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  backend:
+    image: abchash-backend:latest
+    container_name: abchash-backend
+    environment:
+      - APP_SERVER_PORT=8080
+      - APP_SERVER_MODE=${SERVER_MODE:-release}
+      - APP_DATABASE_DRIVER=mysql
+      - APP_DATABASE_HOST=mysql
+      - APP_DATABASE_PORT=3306
+      - APP_DATABASE_USERNAME=${DB_USER:-root}
+      - APP_DATABASE_PASSWORD=${DB_PASSWORD:-root}
+      - APP_DATABASE_DBNAME=${DB_NAME:-cloud_platform}
+      - APP_REDIS_HOST=redis
+      - APP_REDIS_PORT=6379
+      - APP_REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - APP_JWT_SECRET=${JWT_SECRET:-change-this-secret-in-production}
+      - APP_JWT_EXPIRE_HOUR=${JWT_EXPIRE_HOUR:-24}
+      - APP_JWT_ISSUER=abchash
+      - APP_LOG_LEVEL=${LOG_LEVEL:-info}
+      - APP_LOG_FORMAT=json
+      - APP_RABBITMQ_HOST=rabbitmq
+      - APP_RABBITMQ_PORT=5672
+      - APP_RABBITMQ_USERNAME=${RABBITMQ_USER:-guest}
+      - APP_RABBITMQ_PASSWORD=${RABBITMQ_PASS:-guest}
+      - APP_FARM_API_BASE_URL=${FARM_API_BASE_URL:-http://farm-api:8180/api/v1}
+      - APP_FARM_API_APP_TOKEN=${FARM_API_APP_TOKEN:-change-this-token-in-production}
+      - ETHERSCAN_API_KEYS=${ETHERSCAN_API_KEYS:-}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  farm-api:
+    image: abchash-backend:latest
+    container_name: abchash-farm-api
+    command: ["/app/farm-api"]
+    environment:
+      - APP_SERVER_PORT=8180
+      - APP_SERVER_MODE=${SERVER_MODE:-release}
+      - APP_DATABASE_DRIVER=mysql
+      - APP_DATABASE_HOST=mysql
+      - APP_DATABASE_PORT=3306
+      - APP_DATABASE_USERNAME=${DB_USER:-root}
+      - APP_DATABASE_PASSWORD=${DB_PASSWORD:-root}
+      - APP_DATABASE_DBNAME=${DB_NAME:-cloud_platform}
+      - APP_REDIS_HOST=redis
+      - APP_REDIS_PORT=6379
+      - APP_REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - APP_RABBITMQ_HOST=rabbitmq
+      - APP_RABBITMQ_PORT=5672
+      - APP_RABBITMQ_USERNAME=${RABBITMQ_USER:-guest}
+      - APP_RABBITMQ_PASSWORD=${RABBITMQ_PASS:-guest}
+      - APP_JWT_SECRET=${JWT_SECRET:-change-this-secret-in-production}
+      - APP_JWT_EXPIRE_HOUR=12
+      - APP_JWT_ISSUER=abchash-farm
+      - APP_LOG_LEVEL=${LOG_LEVEL:-info}
+      - APP_LOG_FORMAT=json
+    ports:
+      - "${FARM_API_PORT:-8180}:8180"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  frontend-user:
+    image: abchash-frontend-user:latest
+    container_name: abchash-frontend-user
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-/api/v1}
+    ports:
+      - "${FRONTEND_USER_PORT:-3000}:3000"
+    depends_on:
+      - backend
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  frontend-admin:
+    image: abchash-frontend-admin:latest
+    container_name: abchash-frontend-admin
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_ADMIN_API_URL:-/api/v1}
+    ports:
+      - "${FRONTEND_ADMIN_PORT:-3001}:3000"
+    depends_on:
+      - backend
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  frontend-farm:
+    image: abchash-frontend-farm:latest
+    container_name: abchash-frontend-farm
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_FARM_API_URL:-/farm-api/v1}
+    ports:
+      - "${FRONTEND_FARM_PORT:-3002}:3000"
+    depends_on:
+      - farm-api
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    container_name: abchash-nginx
+    ports:
+      - "${HTTP_PORT:-80}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    depends_on:
+      - backend
+      - frontend-user
+      - frontend-admin
+      - frontend-farm
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
+  rabbitmq_data:
+    driver: local
+
+networks:
+  abchash-network:
+    driver: bridge

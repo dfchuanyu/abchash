@@ -1,0 +1,904 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(118deg, rgb(3, 12, 32) 13%, rgb(9, 20, 54) 37%, rgb(16, 37, 85) 50%, rgb(11, 28, 66) 62%, rgb(3, 7, 21) 90%);
+  padding-top: 80px;
+  padding-bottom: 60px;
+}
+
+.container {
+  padding: 60px 240px;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+.pageTitle {
+  font-size: 30px;
+  font-weight: 500;
+  background: linear-gradient(180deg, #fff 21%, #DBE3FA 59%, #7695EA 85%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 30px;
+}
+
+/* ===== Section ===== */
+.section {
+  margin-bottom: 40px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  margin: 0;
+}
+
+.sectionToggle {
+  font-size: 14px;
+  color: #999;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.sectionToggle:hover {
+  color: #ccc;
+}
+
+/* ===== Table ===== */
+.cartTable {
+  background: rgba(72, 84, 127, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.tableHeader {
+  display: grid;
+  align-items: center;
+  padding: 14px 24px;
+  background: rgba(72, 84, 127, 0.35);
+  border-radius: 8px 8px 0 0;
+  font-size: 16px;
+  color: #fff;
+}
+
+/* 在线矿机: 全选 | 商品 | 规格 | 托管区域 | 电费单价 | 单价 | 数量 */
+.headerOnline {
+  grid-template-columns: 100px 260px 1fr 100px 120px 1fr 150px;
+  gap: 16px;
+}
+
+/* 托管费: 全选 | 商品 | 托管单价 | 数量 | 单价小计 */
+.headerHosting {
+  grid-template-columns: 100px 260px 1fr 150px 1fr;
+  gap: 16px;
+}
+
+/* 矿机直购: 全选 | 商品 | 规格 | 交付时间 | 发货站 | 单价 | 数量 */
+.headerDirect {
+  grid-template-columns: 100px 260px 1fr 100px 80px 1fr 150px;
+  gap: 16px;
+}
+
+.tableRow {
+  display: grid;
+  align-items: center;
+  padding: 20px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.rowOnline {
+  grid-template-columns: 100px 260px 1fr 100px 120px 1fr 150px;
+  gap: 16px;
+}
+
+.rowHosting {
+  grid-template-columns: 100px 260px 1fr 150px 1fr;
+  gap: 16px;
+}
+
+.rowDirect {
+  grid-template-columns: 100px 260px 1fr 100px 80px 1fr 150px;
+  gap: 16px;
+}
+
+/* ===== CheckAll Cell (header) ===== */
+.checkAllCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  color: #fff;
+}
+
+/* ===== Checkbox Cell (row) ===== */
+.checkboxCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Checkbox ===== */
+.checkboxInput {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.checkboxInput:checked {
+  background: #5D90FF;
+  border-color: #5D90FF;
+}
+
+.checkboxInput:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 12px;
+}
+
+/* ===== Product Cell (image + name) ===== */
+.productCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.productImage {
+  width: 120px;
+  height: 120px;
+  min-width: 120px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(10, 20, 40, 0.5);
+}
+
+.productImg {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+}
+
+.productName {
+  font-size: 16px;
+  color: #fff;
+  line-height: 1.4;
+}
+
+/* ===== Cell Text ===== */
+.cellText {
+  font-size: 16px;
+  color: #fff;
+}
+
+/* ===== Price ===== */
+.priceCell {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.priceValue {
+  font-size: 22px;
+  font-weight: 500;
+  background: linear-gradient(90deg, #FF7F35, #FFAC5E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.priceUnit {
+  font-size: 14px;
+  color: #fff;
+}
+
+/* 托管费小计 - 蓝色 */
+.hostingSubtotalValue {
+  font-size: 22px;
+  font-weight: 500;
+  color: #489CFF;
+}
+
+/* ===== Quantity Wrapper (qty selector + hover delete) ===== */
+.qtyWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== Quantity Selector ===== */
+.quantitySelector {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  height: 34px;
+}
+
+.qtyBtn {
+  width: 31px;
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  padding: 0;
+}
+
+/* 减号按钮 - 左侧 */
+.qtyBtnMinus {
+  background: #4B555E;
+  border-radius: 3px 0 0 3px;
+}
+
+/* 减号按钮激活态 (qty > 1) */
+.qtyBtnActive {
+  background: #3F8DDB;
+  border-radius: 3px 0 0 3px;
+}
+
+/* 加号按钮 - 右侧 */
+.qtyBtnPlus {
+  background: #3F8DDB;
+  border-radius: 0 3px 3px 0;
+}
+
+.qtyBtn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.qtyBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 数量输入框 */
+.qtyInput {
+  width: 46px;
+  flex-shrink: 0;
+  background: #1E305F;
+  border: none;
+  border-left: 1px solid #fff;
+  border-right: 1px solid #fff;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.qtyInput::-webkit-outer-spin-button,
+.qtyInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.qtyInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.qtyInput:focus {
+  outline: 1px solid #5D90FF;
+  outline-offset: -1px;
+}
+
+/* ===== Row Delete Button (hover 时显示) ===== */
+.rowDeleteBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 77, 79, 0.12);
+  border: 1px solid rgba(255, 77, 79, 0.25);
+  border-radius: 4px;
+  color: #ff4d4f;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.tableRow:hover .rowDeleteBtn {
+  display: flex;
+}
+
+.rowDeleteBtn:hover {
+  background: rgba(255, 77, 79, 0.3);
+  border-color: rgba(255, 77, 79, 0.5);
+}
+
+.rowDeleteBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ===== Table Footer ===== */
+.tableFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: visible;
+}
+
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  color: #fff;
+}
+
+.footerCount {
+  font-size: 18px;
+  font-weight: 500;
+  color: #489CFF;
+}
+
+.footerCenter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #fff;
+}
+
+.couponText {
+  font-size: 18px;
+  font-weight: 500;
+  color: #37E8FF;
+}
+
+.couponSelect {
+  font-size: 16px;
+  color: #37E8FF;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: opacity 0.2s;
+}
+
+.couponSelect:hover {
+  opacity: 0.8;
+}
+
+.footerRight {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.footerLabel {
+  font-size: 16px;
+  color: #fff;
+}
+
+.footerTotal {
+  font-size: 24px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #FF7F35, #FFAC5E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== Bottom Bar ===== */
+.bottomBar {
+  max-width: 1440px;
+  margin: 0 auto;
+  background: rgba(72, 84, 127, 0.25);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  padding: 24px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bottomLeft {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.bottomCheckAll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.bottomSelected {
+  font-size: 16px;
+  color: #fff;
+}
+
+.bottomSelectedCount {
+  color: #489CFF;
+  font-weight: 500;
+}
+
+.bottomCenter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #fff;
+}
+
+.bottomDiscount {
+  color: #37E8FF;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.bottomRight {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.bottomTotal {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.bottomTotalLabel {
+  font-size: 16px;
+  color: #fff;
+}
+
+.bottomTotalPrice {
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #FF7F35, #FFAC5E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.checkoutButton {
+  width: 174px;
+  height: 50px;
+  background: linear-gradient(162deg, rgb(72, 153, 246) 11%, rgb(36, 118, 242) 44%, rgb(75, 75, 243) 76%);
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.checkoutButton:hover {
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+
+.checkoutButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ===== Coupon Footer Area ===== */
+.couponTriggerWrapper {
+  position: relative;
+}
+
+.couponSelectedInfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.couponSelectedAmount {
+  font-size: 18px;
+  font-weight: 600;
+  color: #37E8FF;
+}
+
+.couponRemoveBtn {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: color 0.2s;
+}
+
+.couponRemoveBtn:hover {
+  color: #ff4d4f;
+}
+
+/* ===== Coupon Popup ===== */
+.couponPopupOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+}
+
+.couponPopup {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 0;
+  width: 560px;
+  max-height: 420px;
+  background: rgba(20, 30, 60, 0.97);
+  border: 1px solid rgba(92, 104, 137, 0.35);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.couponPopupArrow {
+  position: absolute;
+  bottom: -8px;
+  left: 80px;
+  width: 16px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.couponPopupArrow::before {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: rgba(20, 30, 60, 0.97);
+  border: 1px solid rgba(92, 104, 137, 0.35);
+}
+
+.couponPopupList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.couponPopupList::-webkit-scrollbar {
+  width: 4px;
+}
+
+.couponPopupList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.couponPopupList::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+/* ===== Coupon Card ===== */
+.couponCard {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  gap: 16px;
+  border-bottom: 1px solid rgba(92, 104, 137, 0.2);
+  transition: background 0.2s;
+}
+
+.couponCard:last-child {
+  border-bottom: none;
+}
+
+.couponCard:hover {
+  background: rgba(72, 84, 127, 0.15);
+}
+
+.couponCardDisabled {
+  opacity: 0.6;
+}
+
+.couponCardSelected {
+  background: rgba(55, 232, 255, 0.06);
+  border-left: 3px solid #37E8FF;
+}
+
+/* 左侧金额 */
+.couponAmount {
+  flex-shrink: 0;
+  width: 80px;
+  text-align: center;
+}
+
+.couponAmountValue {
+  font-size: 28px;
+  font-weight: 700;
+  color: #37E8FF;
+  font-family: 'Alimama ShuHeiTi', sans-serif;
+  line-height: 1;
+}
+
+/* 右侧信息 */
+.couponInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 22px;
+}
+
+.couponInfoTop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.couponName {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.couponMinSpend {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.couponInfoBottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.couponScope {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.couponDate {
+  white-space: nowrap;
+}
+
+/* 右侧操作 */
+.couponActions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.couponRulesLink {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 14px;
+  color: #489CFF;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.couponRulesLink:hover {
+  opacity: 0.8;
+}
+
+.couponUseBtn {
+  padding: 5px 16px;
+  border-radius: 4px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  color: #fff;
+  background: linear-gradient(90deg, #FF7F35, #FFAC5E);
+}
+
+.couponUseBtn:hover {
+  box-shadow: 0 2px 8px rgba(255, 127, 53, 0.4);
+}
+
+.couponUseBtnDisabled {
+  background: rgba(67, 63, 56, 0.9);
+  border: 1px solid rgba(92, 104, 137, 0.12);
+  color: rgba(255, 255, 255, 0.65);
+  cursor: not-allowed;
+}
+
+.couponUseBtnDisabled:hover {
+  box-shadow: none;
+}
+
+.couponUseBtnSelected {
+  background: linear-gradient(90deg, #37E8FF, #489CFF);
+}
+
+/* 分页 */
+.couponPagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 20px;
+  border-top: 1px solid rgba(92, 104, 137, 0.2);
+}
+
+.couponPageBtn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.couponPageBtn:hover:not(:disabled) {
+  background: rgba(72, 84, 127, 0.3);
+  color: #fff;
+}
+
+.couponPageBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.couponPageBtnActive {
+  background: rgba(72, 156, 255, 0.3);
+  color: #fff;
+  font-weight: 600;
+}
+
+.couponEmpty {
+  padding: 40px 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+}
+
+/* ===== Loading / Empty States ===== */
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 0;
+  color: #999;
+  font-size: 16px;
+  gap: 16px;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #5D90FF;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 0;
+  color: #999;
+  font-size: 16px;
+  gap: 16px;
+}
+
+.emptyText {
+  font-size: 18px;
+  color: #ccc;
+}
+
+.retryBtn {
+  padding: 10px 32px;
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.retryBtn:hover {
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1400px) {
+  .container {
+    padding: 60px 60px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cartTable {
+    overflow-x: auto;
+  }
+  .tableHeader,
+  .tableRow {
+    min-width: 900px;
+  }
+  .bottomBar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 40px 20px;
+  }
+  .bottomBar {
+    padding: 20px 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .bottomLeft {
+    width: 100%;
+  }
+  .bottomCenter {
+    width: 100%;
+  }
+}

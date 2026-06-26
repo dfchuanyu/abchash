@@ -1,0 +1,37 @@
+{
+  "name": "frontend-user",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@ant-design/cssinjs": "^2.0.3",
+    "@ant-design/icons": "^5.2.6",
+    "@ant-design/nextjs-registry": "^1.0.0",
+    "@ant-design/pro-components": "^2.6.43",
+    "@tanstack/react-query": "^5.17.9",
+    "antd": "^5.13.2",
+    "axios": "^1.6.5",
+    "cryptocurrency-icons": "^0.18.1",
+    "dayjs": "^1.11.10",
+    "next": "14.2.35",
+    "next-intl": "^4.8.2",
+    "qrcode.react": "^4.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "recharts": "^3.7.0",
+    "zustand": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "@types/react": "^18.2.48",
+    "@types/react-dom": "^18.2.18",
+    "eslint": "^8.56.0",
+    "eslint-config-next": "14.2.35",
+    "typescript": "^5.3.3"
+  }
+}

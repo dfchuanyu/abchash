@@ -1,0 +1,525 @@
+.page {
+  padding: 0;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.breadcrumbLink {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.breadcrumbCurrent {
+  color: #fff;
+}
+
+/* Section Title */
+.sectionTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 20px;
+}
+
+/* Stats Cards */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.statCard {
+  position: relative;
+  padding: 30px;
+  border: 2px solid rgba(62, 81, 130, 0.6);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(7px);
+  opacity: 0.92;
+  background: linear-gradient(164deg, rgba(9, 22, 43, 0.72) 12%, rgba(19, 30, 65, 0.72) 88%);
+  overflow: hidden;
+  min-height: 140px;
+}
+
+.statCard::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center bottom, rgba(106, 198, 255, 0.3) 0%, rgba(78, 135, 243, 0.15) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.statLabel {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 12px;
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: 600;
+  color: #45B8FF;
+  margin: 0;
+}
+
+.statBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 4px;
+  background: rgba(64, 255, 211, 0.72);
+  backdrop-filter: blur(1.5px);
+  font-size: 14px;
+  color: #fff;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.statSub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 4px 0 0;
+}
+
+.statIcon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 48px;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+/* Mining Revenue Chart */
+.chartSection {
+  margin-bottom: 40px;
+}
+
+.chartHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.minerSelect {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.minerSelectLabel {
+  font-size: 14px;
+  color: #fff;
+  text-align: right;
+}
+
+.minerSelectControl {
+  position: relative;
+}
+
+.minerSelectInput {
+  padding: 4px 30px 4px 16px;
+  background: linear-gradient(120deg, #489CFF 1%, #505DF5 99%);
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  appearance: none;
+}
+
+.minerSelectControl::after {
+  content: '▾';
+  font-size: 12px;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  pointer-events: none;
+}
+
+.chartContainer {
+  position: relative;
+  padding: 30px;
+  border: 2px solid rgba(62, 81, 130, 0.6);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(7px);
+  opacity: 0.92;
+  background: linear-gradient(173deg, rgba(9, 22, 43, 0.72) 12%, rgba(19, 30, 65, 0.72) 88%);
+  min-height: 240px;
+}
+
+.chartPlaceholder {
+  position: relative;
+  height: 180px;
+}
+
+.chartYAxis {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 30px;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chartYLabel {
+  font-size: 14px;
+  color: #999;
+  text-align: right;
+}
+
+.chartXAxis {
+  position: absolute;
+  bottom: 0;
+  left: 80px;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.chartXLabel {
+  font-size: 14px;
+  color: #999;
+}
+
+.chartXLabelHidden {
+  opacity: 0;
+}
+
+.chartEmpty {
+  position: absolute;
+  left: 90px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+.chartArea {
+  position: absolute;
+  top: 0;
+  left: 90px;
+  right: 0;
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chartGridLine {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.chartPlot {
+  position: absolute;
+  top: 10px;
+  left: 90px;
+  right: 0;
+  bottom: 40px;
+  cursor: crosshair;
+}
+
+.chartSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.chartLinePath {
+  filter: none;
+}
+
+.chartHoverLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed rgba(120, 190, 255, 0.6);
+  pointer-events: none;
+}
+
+.chartHoverDot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #45B8FF;
+  box-shadow: 0 0 10px rgba(69, 184, 255, 0.9);
+  pointer-events: none;
+}
+
+/* Chart Tooltip */
+.chartTooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  margin-top: -8px;
+  background: rgba(20, 30, 50, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  min-width: 180px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.tooltipTitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  margin: 0 0 4px;
+}
+
+.tooltipDate {
+  font-size: 14px;
+  color: #fff;
+  margin: 0 0 6px;
+}
+
+.tooltipValue {
+  font-size: 20px;
+  font-weight: 500;
+  color: #41FFBA;
+  text-shadow: 0 0 5px #3EFFDF;
+  margin: 0;
+}
+
+.tooltipDot {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 80px;
+  background: rgba(69, 184, 255, 0.4);
+}
+
+/* Asset Overview */
+.overviewSection {
+  margin-bottom: 40px;
+}
+
+.overviewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.periodSelector {
+  display: flex;
+  align-items: center;
+  background: rgba(3, 3, 3, 0.5);
+  backdrop-filter: blur(2px);
+  border-radius: 4px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.periodBtn {
+  padding: 4px 16px;
+  font-size: 14px;
+  color: #999;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.periodBtnActive {
+  background: linear-gradient(100deg, #489CFF 1%, #505DF5 99%);
+  color: #fff;
+  border-radius: 4px;
+}
+
+.overviewCard {
+  padding: 24px 30px;
+  border: 2px solid rgba(62, 81, 130, 0.6);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(7px);
+  opacity: 0.92;
+  background: linear-gradient(173deg, rgba(9, 22, 43, 0.72) 12%, rgba(19, 30, 65, 0.72) 88%);
+}
+
+.overviewTopRow {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 20px;
+}
+
+.overviewItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.overviewLabel {
+  color: #999;
+}
+
+.overviewValue {
+  color: #fff;
+  font-weight: 600;
+}
+
+.statusDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #40FFD3;
+  margin-right: 4px;
+  box-shadow: 0 0 6px #40FFD3;
+}
+
+/* Overview Grid */
+.overviewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.overviewGridItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.overviewGridLabel {
+  font-size: 16px;
+  color: #999;
+}
+
+.overviewGridValue {
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.overviewGridValueGreen {
+  color: #40FFD3;
+}
+
+/* Prediction Row */
+.predictionRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.predictionCard {
+  padding: 16px 20px;
+  border: 1px solid rgba(62, 81, 130, 0.6);
+  border-radius: 8px;
+  background: linear-gradient(173deg, rgba(9, 22, 43, 0.72) 12%, rgba(19, 30, 65, 0.72) 88%);
+  backdrop-filter: blur(7px);
+}
+
+.predictionLabel {
+  display: none;
+}
+
+.predictionValue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.predictionArrow {
+  display: none;
+}
+
+.predictionValue_up {
+  color: #FF6B6B;
+}
+
+.predictionValue_down {
+  color: #40FFD3;
+}
+
+.predictionValue_flat {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.predictionSub {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Add Button */
+.addPositionBtn {
+  display: block;
+  margin: 0 auto;
+  padding: 10px 60px;
+  background: linear-gradient(162deg, #0F3CB9 27%, #2653D2 40%, #3662E3 52%, #4F7BFF 73%);
+  border: 1px solid rgba(90, 150, 255, 0.72);
+  border-radius: 40px;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.addPositionBtn:hover {
+  box-shadow: 0 8px 25px rgba(79, 123, 255, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .overviewGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+  .overviewGrid {
+    grid-template-columns: 1fr;
+  }
+  .overviewTopRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .predictionRow {
+    grid-template-columns: 1fr;
+  }
+  .chartHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

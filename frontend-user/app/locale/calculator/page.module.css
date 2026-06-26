@@ -1,0 +1,598 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(122deg, rgb(3, 12, 32) 13%, rgb(9, 20, 54) 37%, rgb(16, 37, 85) 50%, rgb(11, 28, 66) 62%, rgb(3, 7, 21) 90%);
+}
+
+/* Banner Section - 300px height as per Figma */
+.banner {
+  position: relative;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 180px;
+  background: linear-gradient(100deg, rgba(9, 51, 157, 0.15) 6%, rgba(53, 75, 131, 0.24) 94%);
+}
+
+.bannerContent {
+  position: relative;
+  z-index: 2;
+}
+
+.bannerTitle {
+  font-size: 42px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 16px;
+  background: linear-gradient(180deg, #fff 37.5%, #aab7db 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bannerSubtitle {
+  font-size: 16px;
+  color: #999;
+  margin: 0;
+  text-shadow: 1px -2px 3px rgba(16, 23, 44, 0.48);
+}
+
+/* Miner image - positioned at right, extending beyond banner bottom */
+.bannerImageWrapper {
+  position: absolute;
+  right: 180px;
+  top: 60px;
+  width: 445px;
+  height: 301px;
+  z-index: 1;
+}
+
+.bannerImage {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* Calculator Section */
+.calculatorSection {
+  padding: 60px 180px 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.calculatorCard {
+  max-width: 1240px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(211, 184, 254, 0) 60%, rgba(137, 118, 245, 0.14) 88%), 
+              linear-gradient(90deg, rgba(24, 23, 39, 0.5) 0%, rgba(24, 23, 39, 0.5) 100%);
+  border: 3px solid #3eacff;
+  border-radius: 8px;
+  padding: 48px;
+  position: relative;
+  backdrop-filter: blur(12px);
+}
+
+.cardTitle {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.cardTitleText {
+  font-size: 18px;
+  color: #478ce6;
+  letter-spacing: 0.5px;
+}
+
+/* Form */
+.calculatorForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 710px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.formRow {
+  display: flex;
+  gap: 30px;
+}
+
+/* Inline Field Style */
+.inlineField {
+  display: flex;
+  align-items: center;
+  background: rgba(80, 110, 148, 0.72);
+  border: 1px solid rgba(79, 147, 237, 0.8);
+  border-radius: 4px;
+  padding: 10px 16px;
+  gap: 12px;
+  flex: 1;
+  backdrop-filter: blur(4.5px);
+  box-shadow: 1px 1px 3px 1px rgba(34, 77, 168, 0.15);
+  height: 42px;
+  box-sizing: border-box;
+}
+
+.inlineLabel {
+  font-size: 16px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.inlineDivider {
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.inlineIcon {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.inlineSelect {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%23fff' d='M5 7L1 3h8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  padding-right: 16px;
+  min-width: 100px;
+}
+
+.inlineSelect:focus {
+  outline: none;
+}
+
+.inlineSelect option {
+  background: #1a2a4a;
+}
+
+.inlineInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  min-width: 40px;
+  max-width: 60px;
+  text-align: right;
+}
+
+.inlineInput:focus {
+  outline: none;
+}
+
+.inlineUnit {
+  font-size: 16px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.deviceRow {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.deviceField {
+  display: flex;
+  align-items: center;
+  background: rgba(80, 110, 148, 0.72);
+  border: 1px solid rgba(79, 147, 237, 0.8);
+  border-radius: 4px;
+  padding: 10px 16px;
+  gap: 12px;
+  flex: 1;
+  backdrop-filter: blur(4.5px);
+  box-shadow: 1px 1px 3px 1px rgba(34, 77, 168, 0.15);
+  height: 42px;
+  box-sizing: border-box;
+}
+
+.quantityGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(80, 110, 148, 0.72);
+  border: 1px solid rgba(79, 147, 237, 0.8);
+  border-radius: 4px;
+  padding: 8px 12px;
+  backdrop-filter: blur(4.5px);
+  box-shadow: 1px 1px 3px 1px rgba(34, 77, 168, 0.15);
+  height: 42px;
+  box-sizing: border-box;
+  min-width: 140px;
+  justify-content: space-between;
+}
+
+.quantityButton {
+  width: 32px;
+  height: 24px;
+  border-radius: 24px;
+  border: 1px solid #c0cbda;
+  background: rgba(72, 91, 120, 0.2);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.quantityButton:last-of-type {
+  background: #485b78;
+  border-color: #485b78;
+}
+
+.quantityButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.quantityValue {
+  min-width: 28px;
+  text-align: center;
+  font-size: 16px;
+  color: #fff;
+}
+
+.settingsButton {
+  width: 42px;
+  height: 42px;
+  border-radius: 4px;
+  border: 1px solid rgba(79, 147, 237, 0.8);
+  background: rgba(80, 110, 148, 0.72);
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  backdrop-filter: blur(4.5px);
+}
+
+.settingsButton:hover {
+  background: rgba(80, 110, 148, 0.9);
+  color: #fff;
+}
+
+.calculateButton {
+  padding: 10px 60px;
+  background: linear-gradient(168deg, rgb(72, 153, 246) 11%, rgb(36, 118, 242) 44%, rgb(75, 75, 243) 76%);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 24px auto 0;
+  height: 38px;
+  min-width: 206px;
+  transition: all 0.3s;
+}
+
+.calculateButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+}
+
+.calculateButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loadingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #999;
+  font-size: 16px;
+}
+
+.errorContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #ff6b6b;
+  font-size: 16px;
+}
+
+.tableCellRate {
+  color: #27ae60;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+/* Decoration Image */
+.decorationWrapper {
+  position: absolute;
+  right: 40px;
+  top: 80px;
+  width: 300px;
+  height: 300px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.decorationImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Divider */
+.divider {
+  width: 100%;
+  max-width: 1020px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.2) 20%, rgba(255, 255, 255, 0.2) 80%, transparent 100%);
+  margin: 40px auto;
+}
+
+/* Result Section */
+.resultSection {
+  text-align: center;
+}
+
+.deviceName {
+  font-size: 30px;
+  font-weight: 500;
+  color: #fff;
+  margin: 0 0 16px;
+}
+
+.resultLabel {
+  font-size: 16px;
+  color: #fff;
+  margin: 0 0 12px;
+}
+
+.resultHighlight {
+  color: #478ce6;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.resultValue {
+  font-size: 40px;
+  font-weight: 800;
+  color: #478ce6;
+  margin: 0;
+  font-family: 'OPPOSans', sans-serif;
+}
+
+.resultUnit {
+  font-size: 16px;
+  color: #fff;
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+.resultNote {
+  font-size: 16px;
+  color: #999;
+  margin: 24px auto 40px;
+  line-height: 1.6;
+  max-width: 700px;
+}
+
+/* Earnings Table */
+.earningsCard {
+  background: rgba(80, 110, 148, 0.52);
+  border: 1px solid rgba(79, 147, 237, 0.8);
+  border-radius: 8px;
+  max-width: 920px;
+  margin: 0 auto;
+  backdrop-filter: blur(4.5px);
+  box-shadow: 1px 1px 3px 1px rgba(34, 77, 168, 0.15);
+}
+
+.earningsHeader {
+  background: #2d6ab9;
+  padding: 14px 24px;
+  text-align: center;
+  border-radius: 34px;
+  width: 240px;
+  margin: -26px auto 0;
+  box-shadow: inset 2px 3px 5px 1px rgba(255, 255, 255, 0.19);
+}
+
+.earningsHeaderText {
+  font-size: 18px;
+  color: #fff;
+  margin: 0;
+  font-weight: 500;
+}
+
+.earningsTableWrapper {
+  background: rgba(235, 238, 242, 0.9);
+  border: 1px solid #b9c7dc;
+  border-radius: 4px;
+  margin: 24px;
+  overflow: hidden;
+}
+
+.earningsTable {
+  width: 100%;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 120px 1fr 1fr 1fr;
+  background: #478ce6;
+}
+
+.tableHeaderCell {
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 18px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 120px 1fr 1fr 1fr;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.tableRow:nth-child(even) {
+  background: rgba(65, 112, 173, 0.2);
+}
+
+.tableRow:last-child {
+  border-bottom: none;
+}
+
+.tableCell {
+  padding: 16px;
+  text-align: center;
+  font-size: 18px;
+  color: #333;
+}
+
+.tableCellLabel {
+  color: #333;
+  text-align: center;
+  font-size: 18px;
+}
+
+.tableCellProfit .btcValue {
+  color: #478ce6;
+  font-weight: 500;
+}
+
+.btcValue {
+  display: block;
+  font-weight: 400;
+  font-size: 18px;
+  color: #333;
+}
+
+.cnyValue {
+  display: block;
+  font-size: 14px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.note {
+  font-size: 14px;
+  color: #999;
+  margin-top: 12px;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+  .banner,
+  .calculatorSection {
+    padding-left: 60px;
+    padding-right: 60px;
+  }
+
+  .bannerImageWrapper {
+    right: 60px;
+    width: 350px;
+    height: 240px;
+  }
+
+  .decorationWrapper {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .banner,
+  .calculatorSection {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .calculatorCard {
+    padding: 32px;
+  }
+
+  .bannerImageWrapper {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner {
+    padding: 0 20px;
+    height: 200px;
+  }
+
+  .calculatorSection {
+    padding: 40px 20px;
+  }
+
+  .formRow {
+    flex-direction: column;
+  }
+
+  .deviceRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .quantityGroup {
+    justify-content: center;
+  }
+
+  .bannerTitle {
+    font-size: 28px;
+  }
+
+  .resultValue {
+    font-size: 32px;
+  }
+
+  .deviceName {
+    font-size: 24px;
+  }
+
+  .tableHeader,
+  .tableRow {
+    grid-template-columns: 80px 1fr 1fr 1fr;
+  }
+
+  .tableCell,
+  .tableHeaderCell {
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+
+  .btcValue {
+    font-size: 14px;
+  }
+
+  .cnyValue {
+    font-size: 11px;
+  }
+
+  .earningsHeader {
+    width: 200px;
+    padding: 10px 16px;
+  }
+
+  .earningsHeaderText {
+    font-size: 14px;
+  }
+}

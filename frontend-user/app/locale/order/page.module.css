@@ -1,0 +1,1049 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(113deg, rgb(3, 12, 32) 13%, rgb(9, 20, 54) 37%, rgb(16, 37, 85) 50%, rgb(11, 28, 66) 62%, rgb(3, 7, 21) 90%);
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.container {
+  padding: 60px 240px;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+.pageTitle {
+  font-size: 30px;
+  font-weight: 500;
+  background: linear-gradient(180deg, #fff 21%, #DBE3FA 59%, #7695EA 85%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 1px -2px 3px rgba(16, 23, 44, 0.48);
+  margin: 0 0 30px;
+}
+
+/* Section Title with gradient badge */
+.sectionBox {
+  margin-bottom: 40px;
+}
+
+.sectionTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sectionBadge {
+  display: inline-flex;
+  align-items: center;
+  min-width: 159px;
+  height: 52px;
+  background-image: url('/images/order/title-bg.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: none;
+  text-indent: 18px;
+}
+
+.sectionBadgeText {
+  font-size: 24px;
+  background: linear-gradient(180deg, #fff 30%, #8BCFFF 88%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+}
+
+.sectionSubtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 12px;
+}
+
+/* 待付金额 Section */
+.paymentSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.infoRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 100px;
+  font-size: 16px;
+  color: #fff;
+}
+
+.infoLabel {
+  color: #fff;
+  font-size: 16px;
+}
+
+.infoValue {
+  color: #fff;
+  font-size: 16px;
+}
+
+.infoValueBlue {
+  color: #489CFF;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.infoValueCyan {
+  color: #37E8FF;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.totalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.totalLabel {
+  font-size: 16px;
+  color: #fff;
+}
+
+.totalPrice {
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #FF7F35, #FFAC5E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.totalPriceSymbol {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.payNowBtn {
+  padding: 14px 40px;
+  background: linear-gradient(162deg, #4899F6 11%, #2476F2 44%, #4B4BF3 76%);
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.payNowBtn:hover {
+  box-shadow: 0 8px 25px rgba(72, 153, 246, 0.4);
+}
+
+/* 邮寄信息 Section */
+.shippingCard {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  padding: 20px 30px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+}
+
+.shippingInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shippingRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 16px;
+}
+
+.shippingLabel {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 16px;
+}
+
+.shippingValue {
+  color: #fff;
+  font-size: 16px;
+}
+
+.shippingAddress {
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.shippingRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  min-width: 160px;
+  border-left: 1px solid #FFFFFF4D;
+  padding-left: 50px;
+}
+
+.editLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.3s;
+}
+
+.editLink:hover {
+  color: #489CFF;
+}
+
+.editIcon {
+  font-size: 14px;
+}
+
+.shippingFee {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shippingFeeLabel {
+  font-size: 16px;
+  color: #fff;
+}
+
+.shippingFeeValue {
+  font-size: 20px;
+  font-weight: 500;
+  background: linear-gradient(90deg, #FF7F35, #FFAC5E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.shippingDivider {
+  width: 1px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.3);
+  align-self: center;
+}
+
+/* 支付方式 Section */
+.paymentOption {
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  background: rgba(72, 84, 127, 0.25);
+  border-radius: 4px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 1px solid transparent;
+}
+
+.paymentOptionSelected {
+  background: rgba(45, 51, 71, 0.35);
+  border: 1px solid rgba(91, 157, 255, 0.5);
+}
+
+.paymentCheckbox {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.paymentCheckbox:checked {
+  background: #5D90FF;
+  border-color: #5D90FF;
+}
+
+.paymentCheckbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 12px;
+}
+
+.paymentIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 16px;
+  flex-shrink: 0;
+}
+
+.iconUSDC {
+  background: #2775CA;
+  color: #fff;
+}
+
+.iconUSDT {
+  background: #26A17B;
+  color: #fff;
+}
+
+.iconBTC {
+  background: #F7931A;
+  color: #fff;
+}
+
+.iconETH {
+  background: #627EEA;
+  color: #fff;
+}
+
+.paymentName {
+  font-size: 16px;
+  color: #fff;
+  margin-right: 24px;
+  font-weight: 500;
+  min-width: 50px;
+}
+
+.paymentRate {
+  font-size: 16px;
+  color: #fff;
+  flex: 1;
+}
+
+.paymentAmount {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.paymentAmountLabel {
+  font-size: 16px;
+  color: #fff;
+}
+
+.paymentAmountValue {
+  font-size: 22px;
+  font-weight: 500;
+  background: linear-gradient(90deg, #FF7F35, #FFAC5E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.paymentAmountUnit {
+  font-size: 16px;
+  color: #fff;
+}
+
+/* Network Selection */
+.networkSection {
+  padding: 20px 40px 20px;
+}
+
+.networkLabel {
+  font-size: 16px;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.networkGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.networkBtn {
+  padding: 6px 0;
+  width: 240px;
+  text-align: center;
+  background: rgba(22, 46, 81, 0.6);
+  border: 1px solid rgba(92, 104, 137, 0.65);
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.networkBtn:hover {
+  border-color: rgba(153, 182, 255, 0.6);
+}
+
+.networkBtnActive {
+  background: #4978BA;
+  border-color: #99B6FF;
+  color: #fff;
+  box-shadow: 0 4px 4px rgba(56, 144, 238, 0.3);
+}
+
+.networkNote {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.8;
+}
+
+/* 订单详情 tables */
+.orderSection {
+  margin-bottom: 30px;
+}
+
+.orderSectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.orderSectionTitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.orderSectionToggle {
+  font-size: 12px;
+  color: #999;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.orderTable {
+  background: rgba(72, 84, 127, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.orderTableHeader {
+  display: grid;
+  align-items: center;
+  padding: 14px 24px;
+  background: rgba(72, 84, 127, 0.25);
+  border-radius: 8px 8px 0 0;
+  font-size: 16px;
+  color: #fff;
+}
+
+.gridOnline {
+  grid-template-columns: 120px 1fr 1fr 120px 1fr 1fr 80px;
+  gap: 16px;
+}
+
+.gridDirect {
+  grid-template-columns: 120px 1fr 1fr 1fr 1fr 80px;
+  gap: 16px;
+}
+
+.orderTableRow {
+  display: grid;
+  align-items: center;
+  padding: 20px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.productImage {
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(10, 20, 40, 0.5);
+}
+
+.productImg {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+}
+
+.cellText {
+  font-size: 16px;
+  color: #fff;
+}
+
+.priceCell {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.priceValue {
+  font-size: 22px;
+  font-weight: 500;
+  background: linear-gradient(90deg, #FF7F35, #FFAC5E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.priceUnit {
+  font-size: 14px;
+  color: #fff;
+}
+
+.quantityText {
+  font-size: 16px;
+  color: #fff;
+  text-align: center;
+}
+
+.orderTableFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  color: #fff;
+}
+
+.footerCount {
+  font-size: 18px;
+  font-weight: 500;
+  color: #489CFF;
+}
+
+.footerCenter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  color: #fff;
+}
+
+.couponValue {
+  font-size: 18px;
+  font-weight: 500;
+  color: #37E8FF;
+}
+
+.footerRight {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.footerLabel {
+  font-size: 16px;
+  color: #fff;
+}
+
+.footerTotal {
+  font-size: 24px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #FF7F35, #FFAC5E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shipping Actions */
+.shippingActions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  margin-top: 12px;
+}
+
+/* Address Select List */
+.addressSelectList {
+  margin-top: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.addressSelectItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.addressSelectItem:last-child {
+  border-bottom: none;
+}
+
+.addressSelectItem:hover {
+  background: rgba(72, 153, 246, 0.08);
+}
+
+.addressSelectItemActive {
+  background: rgba(72, 153, 246, 0.12);
+}
+
+.addressSelectRadio {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.addressSelectInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  min-width: 200px;
+}
+
+.addressSelectName {
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.addressSelectPhone {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.addressSelectDefault {
+  font-size: 12px;
+  padding: 1px 8px;
+  background: rgba(72, 153, 246, 0.2);
+  border: 1px solid rgba(72, 153, 246, 0.4);
+  border-radius: 3px;
+  color: #489CFF;
+}
+
+.addressSelectDetail {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Address Modal */
+.addrModalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.addrModal {
+  background: linear-gradient(175deg, #0b1a35, #111e41);
+  border: 1px solid rgba(72, 153, 246, 0.4);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  width: 600px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  padding: 32px;
+}
+
+.addrModalTitle {
+  font-size: 22px;
+  font-weight: 500;
+  color: #fff;
+  margin: 0 0 24px;
+}
+
+.addrFormGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.addrFormGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.addrFormGroupFull {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  grid-column: 1 / -1;
+}
+
+.addrFormLabel {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.addrFormInput {
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.addrFormInput:focus {
+  border-color: rgba(72, 153, 246, 0.6);
+}
+
+.addrFormInput::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.addrFormTextarea {
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  resize: vertical;
+  min-height: 80px;
+  transition: border-color 0.3s;
+}
+
+.addrFormTextarea:focus {
+  border-color: rgba(72, 153, 246, 0.6);
+}
+
+.addrFormTextarea::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.addrFormCheckRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+.addrFormActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.addrCancelBtn {
+  padding: 10px 28px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.addrCancelBtn:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+.addrSubmitBtn {
+  padding: 10px 28px;
+  background: linear-gradient(162deg, #4899F6 11%, #2476F2 44%, #4B4BF3 76%);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.addrSubmitBtn:hover {
+  box-shadow: 0 6px 20px rgba(72, 153, 246, 0.4);
+}
+
+.addrSubmitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+  .container {
+    padding: 60px 60px;
+  }
+  .networkBtn {
+    width: calc(33.33% - 8px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .orderTable {
+    overflow-x: auto;
+  }
+  .orderTableHeader,
+  .orderTableRow {
+    min-width: 800px;
+  }
+  .shippingCard {
+    grid-template-columns: 1fr;
+  }
+  .shippingRight {
+    flex-direction: row;
+    align-items: center;
+  }
+  .networkBtn {
+    width: calc(50% - 6px);
+  }
+}
+
+/* ===== 支付信息展示 ===== */
+
+.paymentInfoCard {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 28px 32px;
+  margin-top: 16px;
+}
+
+.paymentInfoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.paymentInfoLabel {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+.paymentInfoValue {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-family: monospace;
+}
+
+.paymentInfoValueHighlight {
+  color: #4ecdc4;
+  font-size: 20px;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.paymentInfoDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 16px 0;
+}
+
+.walletAddressSection {
+  padding: 8px 0;
+}
+
+.walletAddressLabel {
+  display: block;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.walletAddressRow {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.qrcodeWrap {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.qrcodeWrap svg {
+  background: #fff;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.qrcodeHint {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+}
+
+.walletAddressRight {
+  flex: 1;
+  min-width: 0;
+}
+
+.walletAddressBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(72, 156, 255, 0.3);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.walletAddressText {
+  flex: 1;
+  color: #489CFF;
+  font-size: 14px;
+  font-family: monospace;
+  word-break: break-all;
+  user-select: all;
+}
+
+.walletAddressNote {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.walletAddressNote strong {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.copyBtn {
+  background: #489CFF;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.copyBtn:hover {
+  opacity: 0.85;
+}
+
+.paymentTips {
+  margin-top: 8px;
+}
+
+.paymentTipTitle {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.paymentTipList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.paymentTipList li {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  line-height: 1.8;
+  padding-left: 16px;
+  position: relative;
+}
+
+.paymentTipList li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.paymentWaiting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 16px 0;
+  color: #4ecdc4;
+  font-size: 15px;
+}
+
+.paymentSpinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(78, 205, 196, 0.3);
+  border-top-color: #4ecdc4;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 40px 20px;
+  }
+  .paymentSummary {
+    flex-direction: column;
+  }
+  .totalRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .networkBtn {
+    width: 100%;
+  }
+  .paymentInfoCard {
+    padding: 20px 16px;
+  }
+  .walletAddressRow {
+    flex-direction: column;
+    align-items: center;
+  }
+}

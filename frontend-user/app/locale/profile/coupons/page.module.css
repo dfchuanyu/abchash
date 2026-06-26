@@ -1,0 +1,357 @@
+.page {
+  padding: 0;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.breadcrumbLink {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.breadcrumbCurrent {
+  color: #fff;
+}
+
+/* Status Tabs */
+.statusTabs {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 16px;
+}
+
+.statusTab {
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+  background: none;
+  border: none;
+  transition: color 0.3s;
+}
+
+.statusTabActive {
+  color: #84bdff;
+}
+
+.statusTabInactive {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.statusTabInactive:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.statusSeparator {
+  color: #fff;
+  font-size: 18px;
+  margin: 0 8px;
+  user-select: none;
+}
+
+/* Category Filter */
+.categoryFilter {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.categoryBtn {
+  height: 32px;
+  padding: 0 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.categoryBtnActive {
+  background: #4994fe;
+  border: 1px solid #99b6ff;
+  color: #fff;
+}
+
+.categoryBtnInactive {
+  background: rgba(22, 46, 81, 0.6);
+  border: 1px solid rgba(92, 104, 137, 0.65);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.categoryBtnInactive:hover {
+  background: rgba(22, 46, 81, 0.8);
+  color: #fff;
+}
+
+/* Main Card */
+.mainCard {
+  position: relative;
+  background: linear-gradient(159.56deg, rgba(9, 22, 43, 0.72) 11.911%, rgba(19, 30, 65, 0.72) 88.089%);
+  backdrop-filter: blur(7px);
+  border: 2px solid rgba(110, 110, 110, 0.6);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  opacity: 0.92;
+  padding: 40px 50px;
+  min-height: 500px;
+  overflow: hidden;
+}
+
+/* Gift Illustration */
+.giftIllustration {
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  width: 298px;
+  height: 298px;
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Coupon Grid */
+.couponGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Coupon Card */
+.couponCard {
+  position: relative;
+  width: 100%;
+  height: 155px;
+}
+
+.couponBg {
+  position: absolute;
+  top: -1.94%;
+  left: -1.09%;
+  width: 103.05%;
+  height: 109.04%;
+  object-fit: contain;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.couponBgExpired {
+  top: -0.65%;
+  height: 105.81%;
+}
+
+.couponLeft {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 155px;
+  height: 155px;
+  z-index: 1;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.couponContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  height: 100%;
+}
+
+/* Coupon Left Section (Amount) */
+.couponAmountSection {
+  width: 145px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.couponAmount {
+  display: flex;
+  align-items: baseline;
+  color: #fff;
+  text-align: center;
+}
+
+.couponCurrency {
+  font-family: 'Microsoft YaHei', 'Alibaba PuHuiTi 3.0', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.couponValue {
+  font-family: 'Alimama ShuHeiTi', 'Alibaba PuHuiTi 3.0', sans-serif;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.couponMinAmount {
+  font-size: 12px;
+  color: #fff;
+  margin-top: 4px;
+}
+
+/* Coupon Right Section (Details) */
+.couponDetails {
+  flex: 1;
+  padding: 18px 16px 14px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.couponWatermark {
+  position: absolute;
+  top: 28px;
+  left: 25px;
+  font-size: 48px;
+  font-weight: 700;
+  font-family: 'Poppins', 'Alibaba PuHuiTi 3.0', sans-serif;
+  color: rgba(153, 153, 153, 0.2);
+  letter-spacing: 5px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.99;
+}
+
+.couponDetailsInner {
+  position: relative;
+  z-index: 1;
+}
+
+.couponName {
+  font-size: 19px;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 4px;
+}
+
+.couponScope {
+  font-size: 14px;
+  color: #333;
+  margin: 0 0 2px;
+}
+
+.couponDate {
+  font-size: 14px;
+  color: #333;
+  margin: 0 0 8px;
+}
+
+.couponFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.couponRule {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3174f3;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.couponRuleExpired {
+  color: rgba(51, 51, 51, 0.8);
+}
+
+.couponRuleIcon {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.couponUseBtn {
+  height: 26px;
+  padding: 0 16px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid rgba(92, 104, 137, 0.12);
+  transition: opacity 0.3s;
+}
+
+.couponUseBtnBlue {
+  background: rgba(159, 178, 203, 0.33);
+  color: rgba(23, 50, 94, 0.6);
+}
+
+.couponUseBtnOrange {
+  background: rgba(203, 191, 159, 0.33);
+  color: rgba(94, 39, 10, 0.6);
+}
+
+.couponUseBtnExpired {
+  background: rgba(220, 220, 220, 0.3);
+  border: 1px solid rgba(100, 101, 102, 0.3);
+  color: rgba(51, 51, 51, 0.7);
+  cursor: not-allowed;
+}
+
+.couponUseBtn:hover:not(.couponUseBtnExpired) {
+  opacity: 0.8;
+}
+
+/* Empty State */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 400px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+}
+
+.emptyState img {
+  width: 121px;
+  height: auto;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+  .couponGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .couponGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .mainCard {
+    padding: 24px 20px;
+  }
+
+  .categoryFilter {
+    flex-wrap: wrap;
+  }
+}

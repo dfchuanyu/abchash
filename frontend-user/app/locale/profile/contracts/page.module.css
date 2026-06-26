@@ -1,0 +1,233 @@
+.page {
+  padding: 0;
+}
+
+.breadcrumb {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.breadcrumbLink {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.breadcrumbCurrent {
+  color: #fff;
+}
+
+.pageTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 20px;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(72, 156, 255, 0.3);
+  background: rgba(72, 84, 127, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filterBtn:hover {
+  border-color: rgba(72, 156, 255, 0.6);
+  color: #fff;
+}
+
+.filterBtnActive {
+  background: rgba(72, 156, 255, 0.2);
+  border-color: #489CFF;
+  color: #489CFF;
+}
+
+/* Table */
+.tableWrapper {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(62, 81, 130, 0.4);
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px;
+}
+
+.table thead th {
+  padding: 16px 16px;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: left;
+  white-space: nowrap;
+  background: rgba(30, 40, 70, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.table thead th:first-child {
+  padding-left: 24px;
+}
+
+.table tbody tr {
+  transition: background 0.2s;
+}
+
+.table tbody tr:nth-child(odd) {
+  background: rgba(72, 84, 127, 0.12);
+}
+
+.table tbody tr:nth-child(even) {
+  background: rgba(72, 84, 127, 0.25);
+}
+
+.table tbody tr:hover {
+  background: rgba(72, 84, 127, 0.35);
+}
+
+.table tbody td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #fff;
+  white-space: nowrap;
+  border: none;
+}
+
+.table tbody td:first-child {
+  padding-left: 24px;
+}
+
+/* Status */
+.statusCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.statusActive {
+  background: #40FFD3;
+  box-shadow: 0 0 6px #40FFD3;
+}
+
+.statusPending {
+  background: #FFB724;
+  box-shadow: 0 0 6px #FFB724;
+}
+
+.statusSuspended {
+  background: #FF6B6B;
+  box-shadow: 0 0 6px #FF6B6B;
+}
+
+.statusExpired {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.statusText {
+  font-size: 13px;
+}
+
+.statusTextActive { color: #40FFD3; }
+.statusTextPending { color: #FFB724; }
+.statusTextSuspended { color: #FF6B6B; }
+.statusTextExpired { color: rgba(255, 255, 255, 0.4); }
+
+/* Action */
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #489CFF;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+
+.actionBtn:hover {
+  color: #6BB5FF;
+}
+
+.actionSep {
+  color: rgba(255, 255, 255, 0.2);
+  margin: 0 8px;
+}
+
+/* Fee */
+.feeText {
+  color: #FFB724;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+.pageBtn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(72, 156, 255, 0.3);
+  background: rgba(72, 84, 127, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pageBtn:hover:not(:disabled) {
+  border-color: #489CFF;
+  color: #fff;
+}
+
+.pageBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Empty */
+.emptyState {
+  text-align: center;
+  padding: 80px 20px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+}
+
+/* Loading */
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+}

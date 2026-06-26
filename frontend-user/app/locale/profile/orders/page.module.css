@@ -1,0 +1,369 @@
+.page {
+  padding: 0;
+}
+
+.pageTopTitle {
+  background: linear-gradient(180deg, #FFFFFF 6.94%, #FFFFFF 56.53%, #7B9EFF 77.78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-family: Poppins;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.breadcrumbLink {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.breadcrumbCurrent {
+  color: #fff;
+}
+
+/* Page Title */
+.pageTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 24px;
+}
+
+/* Type Tabs */
+.typeTabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.typeTab {
+  padding: 10px 24px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.55);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+
+.typeTab:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.typeTabActive {
+  color: #fff;
+  border-bottom-color: #4994fe;
+}
+
+/* Table Container */
+.tableContainer {
+  position: relative;
+  background: linear-gradient(159.56deg, rgba(9, 22, 43, 0.55) 11.911%, rgba(19, 30, 65, 0.55) 88.089%);
+  border: 1px solid rgba(110, 110, 110, 0.35);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Order Table */
+.orderTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orderTable th {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 400;
+  color: #999;
+  padding: 18px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+}
+
+.orderTable td {
+  text-align: center;
+  padding: 16px;
+  font-size: 16px;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: middle;
+}
+
+.orderTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.orderTable tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Order No Column */
+.orderNoCell {
+  font-family: 'Poppins', monospace;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+/* Amount Column */
+.amountCell {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Status Cell */
+.statusCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dotPending {
+  background: #faad14;
+  box-shadow: 0 0 6px rgba(250, 173, 20, 0.5);
+}
+
+.dotPaid {
+  background: #52c41a;
+  box-shadow: 0 0 6px rgba(82, 196, 26, 0.5);
+}
+
+.dotProcessing {
+  background: #1890ff;
+  box-shadow: 0 0 6px rgba(24, 144, 255, 0.5);
+}
+
+.dotShipping {
+  background: #ffc531;
+  box-shadow: 0 0 6px rgba(255, 197, 49, 0.5);
+}
+
+.dotDelivered {
+  background: #52c41a;
+  box-shadow: 0 0 6px rgba(82, 196, 26, 0.5);
+}
+
+.dotCompleted {
+  background: #52c41a;
+  box-shadow: 0 0 6px rgba(82, 196, 26, 0.5);
+}
+
+.dotCancelled {
+  background: #ff7c7f;
+  box-shadow: 0 0 6px rgba(255, 124, 127, 0.5);
+}
+
+.dotRefunded {
+  background: #ff7a45;
+  box-shadow: 0 0 6px rgba(255, 122, 69, 0.5);
+}
+
+.statusTextPending {
+  color: #faad14;
+}
+
+.statusTextPaid {
+  color: #52c41a;
+}
+
+.statusTextProcessing {
+  color: #1890ff;
+}
+
+.statusTextShipping {
+  color: #ffc531;
+}
+
+.statusTextDelivered {
+  color: #52c41a;
+}
+
+.statusTextCompleted {
+  color: #52c41a;
+}
+
+.statusTextCancelled {
+  color: #ff7c7f;
+}
+
+.statusTextRefunded {
+  color: #ff7a45;
+}
+
+/* Type Tags */
+.typeTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.typeTag {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.typeTagHosted {
+  background: rgba(72, 156, 255, 0.15);
+  color: #489CFF;
+  border: 1px solid rgba(72, 156, 255, 0.3);
+}
+
+.typeTagDirect {
+  background: rgba(82, 196, 26, 0.15);
+  color: #52c41a;
+  border: 1px solid rgba(82, 196, 26, 0.3);
+}
+
+.typeTagHosting {
+  background: rgba(250, 173, 20, 0.15);
+  color: #faad14;
+  border: 1px solid rgba(250, 173, 20, 0.3);
+}
+
+/* Action Cell */
+.payLink {
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  background: linear-gradient(135deg, #489CFF 0%, #6366f1 100%);
+  border: none;
+  border-radius: 4px;
+  padding: 5px 14px;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.payLink:hover {
+  opacity: 0.85;
+}
+
+.actionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #619eff;
+  font-size: 16px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: opacity 0.3s;
+  white-space: nowrap;
+}
+
+.actionLink:hover {
+  opacity: 0.75;
+}
+
+.actionIcon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Empty State */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 16px;
+  gap: 16px;
+}
+
+.emptyIcon {
+  font-size: 48px;
+  opacity: 0.5;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 0;
+}
+
+.pageBtn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  background: rgba(22, 46, 81, 0.6);
+  border: 1px solid rgba(92, 104, 137, 0.4);
+  color: rgba(255, 255, 255, 0.65);
+  transition: all 0.3s;
+}
+
+.pageBtn:hover:not(:disabled) {
+  border-color: #84bdff;
+  color: #84bdff;
+}
+
+.pageBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pageBtnActive {
+  background: #4994fe;
+  border-color: #4994fe;
+  color: #fff;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .tableContainer {
+    overflow-x: auto;
+  }
+
+  .orderTable {
+    min-width: 700px;
+  }
+}

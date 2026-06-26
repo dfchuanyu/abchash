@@ -1,0 +1,343 @@
+.page {
+  padding: 0;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.breadcrumbLink {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.breadcrumbCurrent {
+  color: #fff;
+}
+
+/* Main Card */
+.mainCard {
+  position: relative;
+  background: linear-gradient(166.5deg, rgba(9, 22, 43, 0.72) 11.911%, rgba(19, 30, 65, 0.72) 88.089%);
+  backdrop-filter: blur(7px);
+  border: 2px solid rgba(110, 110, 110, 0.6);
+  border-radius: 8px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  opacity: 0.92;
+  padding: 50px;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Balance Display */
+.balanceCard {
+  position: relative;
+  width: 581px;
+  max-width: 100%;
+  height: 204px;
+  background-image: url('/images/profile/deposit-bg.png');
+  border: 1px solid rgba(100, 166, 252, 0.3);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.balanceCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center bottom, rgba(100, 166, 252, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.balanceLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.balanceIcon {
+  width: 26px;
+  height: 26px;
+  opacity: 0.8;
+}
+
+.balanceAmount {
+  display: flex;
+  align-items: baseline;
+  position: relative;
+  z-index: 1;
+}
+
+.balanceCurrency {
+  font-size: 26px;
+  font-weight: 500;
+  color: #fff;
+  margin-right: 4px;
+}
+
+.balanceValue {
+  font-family: 'Poppins', sans-serif;
+  font-size: 54px;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+/* Apply Button */
+.applyBtn {
+  width: 320px;
+  max-width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(171deg, rgb(72, 153, 246) 11%, rgb(36, 118, 242) 44%, rgb(75, 75, 243) 76%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.3s;
+  margin-bottom: 30px;
+}
+
+.applyBtn:hover {
+  opacity: 0.9;
+}
+
+.applyBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Rules */
+.rulesSection {
+  text-align: left;
+  width: 100%;
+  max-width: 700px;
+}
+
+.rulesTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 8px;
+}
+
+.rulesText {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Modal Overlay */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Modal */
+.modal {
+  position: relative;
+  width: 600px;
+  max-width: 90vw;
+  background: radial-gradient(ellipse at center bottom, rgba(14, 58, 124, 0.98) 0%, rgba(8, 41, 82, 0.99) 50%, rgba(5, 32, 61, 0.995) 75%, rgba(2, 24, 40, 1) 100%);
+  border: 2px solid rgba(131, 206, 252, 0.75);
+  border-radius: 12px;
+  box-shadow: 2px 3px 6px 4px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(1px);
+  opacity: 0.95;
+  padding: 40px 80px 50px;
+  overflow: hidden;
+}
+
+.modalDecor {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 168px;
+  height: 168px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.modalClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+
+.modalClose:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.modalTitle {
+  font-size: 20px;
+  font-weight: 500;
+  color: #fff;
+  text-align: center;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.modalDesc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  margin: 0 0 28px;
+  line-height: 24px;
+}
+
+/* Form */
+.formGroup {
+  margin-bottom: 16px;
+}
+
+.formLabel {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 24px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.formSelect {
+  width: 100%;
+  height: 34px;
+  background: rgba(3, 16, 59, 0.45);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(132, 159, 250, 0.5);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  padding: 0 12px;
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23849ffa' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.formSelect:focus {
+  outline: none;
+  border-color: rgba(132, 159, 250, 0.8);
+}
+
+.formInput {
+  width: 100%;
+  height: 34px;
+  background: rgba(3, 16, 59, 0.45);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(132, 159, 250, 0.5);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.formInput::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.formInput:focus {
+  outline: none;
+  border-color: rgba(132, 159, 250, 0.8);
+}
+
+.submitBtn {
+  width: 320px;
+  max-width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(171deg, rgb(72, 153, 246) 11%, rgb(36, 118, 242) 44%, rgb(75, 75, 243) 76%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.3s;
+  margin-top: 24px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.submitBtn:hover {
+  opacity: 0.9;
+}
+
+.submitBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mainCard {
+    padding: 30px 20px;
+  }
+
+  .balanceCard {
+    width: 100%;
+    height: 160px;
+  }
+
+  .balanceValue {
+    font-size: 36px;
+  }
+
+  .modal {
+    padding: 30px 24px 40px;
+  }
+}

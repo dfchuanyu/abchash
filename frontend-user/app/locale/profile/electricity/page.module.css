@@ -1,0 +1,845 @@
+.page {
+  padding: 0;
+}
+
+.pageTopTitle {
+  background: linear-gradient(180deg, #FFFFFF 6.94%, #FFFFFF 56.53%, #7B9EFF 77.78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-family: Poppins;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+.breadcrumbLink {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+}
+.breadcrumbLink:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+.breadcrumbCurrent {
+  color: #fff;
+}
+
+/* Balance Card */
+.balanceCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 32px;
+  border-radius: 12px;
+  border: 1px solid rgba(62, 81, 130, 0.6);
+  background-image: url('/images/profile/electricity-bg.png');
+  background-size: none;
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-bottom: 24px;
+}
+.balanceLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.balanceLabel {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+.balanceImg {
+  width: 17px;
+  height: 17px;
+  margin-right: 5px;
+}
+.balanceAmount {
+  font-size: 42px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+.balanceStats {
+  display: flex;
+  gap: 24px;
+  margin-top: 8px;
+}
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.statLabel {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+}
+.statValue {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.rechargeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  height: 44px;
+  border-radius: 8px;
+  background: linear-gradient(165deg, rgb(72, 153, 246) 11%, rgb(36, 118, 242) 44%, rgb(75, 75, 243) 76%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.rechargeBtn:hover {
+  opacity: 0.85;
+}
+
+/* Banner Carousel */
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  aspect-ratio: 4 / 1;
+  background: rgba(10, 14, 28, 1);
+  border: 1px solid rgba(62, 81, 130, 0.4);
+}
+.carouselTrack {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+.carouselSlide {
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+}
+.carouselImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.carouselArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  opacity: 0;
+  z-index: 3;
+}
+.carousel:hover .carouselArrow {
+  opacity: 1;
+}
+.carouselArrow:hover {
+  background: rgba(72, 153, 246, 0.6);
+  border-color: rgba(72, 153, 246, 0.8);
+}
+.carouselArrowLeft {
+  left: 12px;
+}
+.carouselArrowRight {
+  right: 12px;
+}
+.carouselDots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+.carouselDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s;
+}
+.carouselDot:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+.carouselDotActive {
+  background: #489CFF;
+  width: 20px;
+  border-radius: 4px;
+}
+
+/* Table Section */
+.tableSection {
+  margin-top: 0;
+}
+.tableSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin: 12px;
+}
+.tableSectionTitle {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: #fff;
+}
+.totalCount {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Table */
+.tableWrapper {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(62, 81, 130, 0.6);
+  background: linear-gradient(165deg, rgba(9, 22, 43, 0.72) 12%, rgba(19, 30, 65, 0.72) 88%);
+}
+.tableScroll {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+.table thead th {
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: left;
+  white-space: nowrap;
+  background: rgba(26, 40, 86, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.table tbody tr {
+  transition: background 0.2s;
+}
+.table tbody tr:nth-child(odd) {
+  background: rgba(26, 40, 86, 0.3);
+}
+.table tbody tr:nth-child(even) {
+  background: rgba(20, 32, 70, 0.3);
+}
+.table tbody tr:hover {
+  background: rgba(60, 80, 140, 0.35);
+}
+.table tbody td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+  border: none;
+}
+.orderNoCell {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.amountCell {
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Status Tags */
+.statusTag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.statusPending {
+  background: rgba(250, 173, 20, 0.15);
+  color: #faad14;
+  border: 1px solid rgba(250, 173, 20, 0.3);
+}
+.statusCompleted {
+  background: rgba(82, 196, 26, 0.15);
+  color: #52c41a;
+  border: 1px solid rgba(82, 196, 26, 0.3);
+}
+.statusFailed {
+  background: rgba(255, 77, 79, 0.15);
+  color: #ff4d4f;
+  border: 1px solid rgba(255, 77, 79, 0.3);
+}
+
+/* Action Buttons */
+.actionBtns {
+  display: flex;
+  gap: 8px;
+}
+.actionBtn {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+.actionBtn:hover {
+  border-color: rgba(72, 156, 255, 0.6);
+  color: #489cff;
+}
+.actionBtnPrimary {
+  background: rgba(72, 156, 255, 0.15);
+  border: 1px solid rgba(72, 156, 255, 0.4);
+  color: #489cff;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+.actionBtnPrimary:hover {
+  background: rgba(72, 156, 255, 0.25);
+}
+.actionBtnPay {
+  background: linear-gradient(135deg, rgba(250, 173, 20, 0.2) 0%, rgba(250, 140, 20, 0.15) 100%);
+  border: 1px solid rgba(250, 173, 20, 0.5);
+  color: #faad14;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.actionBtnPay:hover:not(:disabled) {
+  background: rgba(250, 173, 20, 0.3);
+  border-color: rgba(250, 173, 20, 0.7);
+}
+.actionBtnPay:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding-bottom: 4px;
+}
+.pageBtn {
+  min-width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.pageBtn:hover:not(:disabled) {
+  border-color: #489cff;
+  color: #489cff;
+}
+.pageBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.pageBtnActive {
+  background: linear-gradient(135deg, #489cff 0%, #4b4bf3 100%);
+  border-color: #489cff;
+  color: #fff;
+}
+
+/* Loading / Empty */
+.loadingState {
+  text-align: center;
+  padding: 40px;
+  color: rgba(255, 255, 255, 0.5);
+}
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+}
+
+/* ========== Modals ========== */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+.modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(62, 81, 130, 0.6);
+  background: linear-gradient(170deg, #0d1730 0%, #131e41 50%, #0a0e1c 100%);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px 0;
+}
+.modalHeader h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+.modalClose {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s;
+}
+.modalClose:hover {
+  color: #fff;
+}
+.modalBody {
+  padding: 20px 24px 24px;
+}
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Form elements */
+.formLabel {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 8px;
+}
+.quickAmounts {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.quickAmountBtn {
+  position: relative;
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+.quickAmountBtn:hover {
+  border-color: rgba(72, 156, 255, 0.5);
+}
+.quickAmountBtnActive {
+  border-color: #489cff;
+  background: rgba(72, 156, 255, 0.12);
+  box-shadow: 0 0 12px rgba(72, 156, 255, 0.15);
+}
+.checkIcon {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 12px;
+  color: #489cff;
+}
+.customAmountRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.customInputWrap {
+  position: relative;
+  flex: 1;
+}
+.inputPrefix {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+.customInput {
+  width: 100%;
+  padding: 10px 12px 10px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.customInput:focus {
+  border-color: #489cff;
+}
+.customInput::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+.minHint {
+  font-size: 12px;
+  color: #ff4d4f;
+  margin-bottom: 12px;
+}
+.discountHint {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(82, 196, 26, 0.1);
+  border: 1px solid rgba(82, 196, 26, 0.3);
+  color: #52c41a;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.payNote {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 8px;
+}
+
+/* Buttons */
+.cancelBtn {
+  padding: 8px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cancelBtn:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+.primaryBtn {
+  padding: 8px 28px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #489cff 0%, #4b4bf3 100%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.primaryBtn:hover {
+  opacity: 0.85;
+}
+.primaryBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Pay Info (step 2) */
+.payInfoCard {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.payInfoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+.payInfoRow + .payInfoRow {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.payInfoLabel {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+.payInfoValue {
+  font-size: 14px;
+  color: #fff;
+  font-weight: 500;
+}
+.payInfoSub {
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 400;
+  font-size: 13px;
+}
+
+/* Pay address area */
+.payAddressArea {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.qrcodeWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.qrcodeInner {
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+}
+.qrcodeHint {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+.addressRight {
+  flex: 1;
+  min-width: 0;
+}
+.addressLabel {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 8px;
+}
+.addressBox {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.addressText {
+  flex: 1;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  word-break: break-all;
+  line-height: 1.4;
+}
+.copyBtn {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border: 1px solid rgba(72, 156, 255, 0.4);
+  border-radius: 4px;
+  background: rgba(72, 156, 255, 0.1);
+  color: #489cff;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.copyBtn:hover {
+  background: rgba(72, 156, 255, 0.2);
+}
+
+/* Pay Tips */
+.payTips {
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: rgba(250, 173, 20, 0.08);
+  border: 1px solid rgba(250, 173, 20, 0.2);
+}
+.payTips ol {
+  padding-left: 16px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  line-height: 22px;
+}
+
+/* Detail Grid */
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.detailItem:nth-child(odd) {
+  padding-right: 16px;
+}
+.detailItem:nth-child(even) {
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+.detailLabel {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+}
+.detailValue {
+  font-size: 14px;
+  color: #fff;
+  word-break: break-all;
+}
+.monoText {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+}
+.detailQrcode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.detailQrcode img {
+  border-radius: 6px;
+}
+
+/* TxHash Modal */
+.txHashInfo {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 16px;
+}
+.txHashInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.txHashInput:focus {
+  border-color: #489cff;
+}
+.txHashInput::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .balanceCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+  .balanceAmount {
+    font-size: 32px;
+  }
+  .balanceStats {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rechargeBtn {
+    width: 100%;
+  }
+  .carousel {
+    height: 80px;
+  }
+  .quickAmounts {
+    flex-direction: column;
+  }
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+  .detailItem:nth-child(odd) {
+    padding-right: 0;
+  }
+  .detailItem:nth-child(even) {
+    padding-left: 0;
+    border-left: none;
+  }
+  .payAddressArea {
+    flex-direction: column;
+    align-items: center;
+  }
+  .modal {
+    max-width: 100%;
+  }
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.tab {
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: rgba(255,255,255,0.5);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab:hover {
+  color: rgba(255,255,255,0.8);
+}
+.tabActive {
+  color: #fff;
+  border-bottom-color: #3B82F6;
+}
+.pageInfo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+}

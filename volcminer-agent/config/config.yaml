@@ -1,0 +1,56 @@
+# ===== API 注册模式（推荐） =====
+# 只需配置以下两项，其余信息（MQ连接、矿场列表等）启动时自动从平台获取
+farm_api_url: "https://your-domain.com/api/v1"
+agent_token: "agt_your_token_here"
+
+# ===== 矿机访问配置 =====
+miner:
+  username: "root"
+  password: "root"
+  timeout: 30
+  scheme: "http"
+
+# ===== 通用配置 =====
+max_concurrency: 20
+
+log:
+  level: "info"
+  file: ""
+
+# ===== 日志上报（可选） =====
+# 将 Agent 日志批量上传到后台（Agent 详情可查看）
+log_ship:
+  enabled: true
+  flush_interval: 5     # 秒
+  max_batch: 200
+  max_bytes: 262144     # 单批次最大字节
+  timeout_seconds: 10
+
+# ===== 自动更新（可选） =====
+# manifest_url 返回格式示例：
+# {
+#   "version": "2.0.1",
+#   "assets": {
+#     "windows-amd64": {"url": "https://example.com/volcminer-agent-windows-amd64.exe", "sha256": "..."},
+#     "linux-amd64": {"url": "https://example.com/volcminer-agent-linux-amd64"}
+#   }
+# }
+update:
+  enabled: false
+  manifest_url: ""
+  check_interval: 3600   # 秒
+  auto_restart: true
+  insecure_skip_verify: false
+  platform: ""           # 为空则自动使用 GOOS-GOARCH
+  download_timeout_secs: 60
+
+# ===== 手动模式（不使用 API 注册时需要配置以下内容） =====
+# agent_id: "agent-region-01"
+# farm_codes:
+#   - "farm-01"
+# rabbitmq:
+#   host: "127.0.0.1"
+#   port: 5672
+#   username: "guest"
+#   password: "guest"
+#   vhost: "/"

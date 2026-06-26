@@ -1,0 +1,344 @@
+.container {
+  min-height: calc(100vh - 80px);
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* 修改为靠右对齐 */
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 40px 14%;
+
+  background-image: url('/images/login/login-background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.header {
+  text-align: center;
+  z-index: 10;
+  max-width: 100%;
+  margin: 0px auto;
+}
+
+.pageTitle {
+  font-size: 38px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+  background: linear-gradient(360deg, #FFFFFF 0%, #FFFFFF 0%, #B3D3FF 35.1%, #74AEFF 80.16%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.pageDesc {
+  font-size: 18px;
+  color: #A8B9F6;
+  line-height: 1.6;
+}
+
+/* Background Effects */
+.backgroundEffects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glow1 {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 100%;
+  background: radial-gradient(ellipse 80% 80% at 80% 50%, rgba(30, 80, 180, 0.2) 0%, transparent 60%);
+}
+
+.glow2 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  height: 60%;
+  background: radial-gradient(ellipse 60% 60% at 20% 80%, rgba(20, 100, 140, 0.25) 0%, transparent 50%);
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  padding: 60px 80px;
+  background: #0B1629;
+  border: 1px solid rgba(100, 140, 200, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  gap: 16px;
+  margin: 0 auto 60px auto;
+  width: fit-content;
+}
+
+.logoIcon {
+  width: 64px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.logoText {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  background: none;
+  -webkit-background-clip: initial;
+  -webkit-text-fill-color: initial;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.formGroup {
+  margin-bottom: 30px;
+}
+
+.label {
+  display: block;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 10px;
+  text-align: left;
+  text-indent: 20px;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  padding: 16px 20px;
+  background: #141b2d;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.2s;
+  -webkit-appearance: none;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.inputWithIconLeft {
+  padding-left: 54px;
+}
+
+.inputWithIconRight {
+  padding-right: 54px;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 22px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #4C6699;
+  cursor: pointer;
+  padding: 4px;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.forgotPassword {
+  text-align: right;
+  margin-top: 12px;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.submitButton {
+  flex: 2;
+  height: 56px;
+  background: linear-gradient(90deg, #3B82F6 0%, #6366F1 100%);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s;
+}
+
+.submitButton:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btnIcon {
+  margin-left: 4px;
+}
+
+.registerButton {
+  flex: 1;
+  height: 56px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 16px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.registerButton:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.forgotPassword a {
+  color: #1677ff;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.dividerText {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+
+/* Social Login */
+.socialLogin {
+  display: flex;
+  gap: 16px;
+}
+
+.socialButton {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.google {
+  background-color: transparent;
+  border: 1px solid #849FFA80;
+}
+
+.twitter {
+  background-color: transparent;
+  border: 1px solid #849FFA80;
+}
+
+.facebook {
+  background-color: transparent;
+  border: 1px solid #849FFA80;
+}
+
+.socialButton:hover {
+  opacity: 0.8;
+}
+
+.socialIcon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Register Link */
+.registerLink {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.registerLink a {
+  color: #3B82F6;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.registerLink a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .loginCard {
+    padding: 32px 24px;
+  }
+  .title {
+    font-size: 24px;
+  }
+  .subtitle {
+    font-size: 20px;
+  }
+}

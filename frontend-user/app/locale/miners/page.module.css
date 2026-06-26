@@ -1,0 +1,553 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(122deg, rgb(3, 12, 32) 13%, rgb(9, 20, 54) 37%, rgb(16, 37, 85) 50%, rgb(11, 28, 66) 62%, rgb(3, 7, 21) 90%);
+}
+
+/* Banner Section */
+.banner {
+  position: relative;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 180px;
+  background: url('/images/miners/banner-miner-bg.png') center/cover no-repeat,
+              linear-gradient(100deg, rgba(9, 51, 157, 0.15) 6%, rgba(53, 75, 131, 0.24) 94%);
+  overflow: hidden;
+  margin-top: 80px;
+}
+
+.bannerContent {
+  position: relative;
+  z-index: 2;
+}
+
+.bannerTitle {
+  font-size: 42px;
+  font-weight: 600;
+  color: #999;
+  background: linear-gradient(180deg, #fff 37.5%, #aab7db 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bannerSubtitle {
+  font-size: 16px;
+  color: #999;
+  margin: 0;
+}
+
+.bannerImage {
+  position: absolute;
+  right: 100px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 280px;
+  width: auto;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 15px rgba(64, 150, 255, 0.3));
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 95%);
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 95%);
+}
+
+/* Tab Bar */
+.tabBar {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid rgba(73, 98, 145, 0.3);
+}
+
+.tab {
+  padding: 12px 32px;
+  font-size: 18px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.activeTab {
+  composes: tab;
+  color: #619EFF;
+  border-bottom-color: #619EFF;
+  font-weight: 600;
+}
+
+/* Section Common */
+.section {
+  padding: 60px 0;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.sectionTitle {
+  font-size: 36px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 32px;
+}
+
+/* Miner Cards Grid */
+.minerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.minerGridFull {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Miner Card */
+.minerCard {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(16, 24, 48, 0.46);
+  border: 1px solid rgba(73, 98, 145, 0.62);
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  width: 100%;
+  min-height: 380px;
+}
+
+.minerCard:hover {
+  border-color: rgba(73, 98, 145, 1);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.minerCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle at top right, rgba(97, 158, 255, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.minerCardHeader {
+  margin-bottom: 32px;
+}
+
+.minerName {
+  font-size: 28px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+  word-break: break-word;
+}
+
+.minerSpecs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  background: rgba(11, 25, 48, 0.8);
+  border: 1px solid rgba(73, 98, 145, 0.3);
+  border-radius: 8px;
+  padding: 10px 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 16px;
+}
+
+.specItem {
+  font-size: 16px;
+  font-weight: 600;
+  color: #22C55E;
+}
+
+.minerCardBody {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+}
+
+.minerImageWrapper {
+  width: 180px;
+  align-self: center;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  position: relative;
+}
+
+.minerImageWrapper::before {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(97, 158, 255, 0.2) 0%, transparent 70%);
+  filter: blur(30px);
+  z-index: 0;
+}
+
+.minerImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+}
+
+.minerInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.priceSection {
+  margin-bottom: 12px;
+}
+
+.priceLabel {
+  font-size: 14px;
+  color: #999;
+  margin: 0 0 4px;
+}
+
+.priceValue {
+  font-size: 32px;
+  font-weight: 700;
+  color: #FF912A;
+  margin: 0;
+  word-break: break-word;
+}
+
+.priceUnit {
+  font-size: 14px;
+  color: #999;
+  margin-left: 6px;
+  font-weight: normal;
+}
+
+.hostingSection {
+  margin-bottom: 16px;
+}
+
+.hostingLabel {
+  font-size: 14px;
+  color: #999;
+  margin: 0 0 4px;
+}
+
+.hostingValue {
+  font-size: 20px;
+  font-weight: 600;
+  color: #619EFF;
+  margin: 0;
+}
+
+.hostingDaily {
+  font-size: 14px;
+  color: #999;
+  margin: 4px 0 0;
+}
+
+.buyButton {
+  width: 100%;
+  height: 44px;
+  background: rgba(38, 54, 88, 0.6);
+  border: 1px solid rgba(73, 98, 145, 0.4);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  margin-top: auto;
+}
+
+.buyButton:hover:not(:disabled) {
+  background: rgba(38, 54, 88, 0.8);
+  border-color: #619EFF;
+}
+
+.buyButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cartIconImage {
+  object-fit: contain;
+}
+
+.soldOut {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+
+/* Direct Purchase Card */
+.directCard {
+  composes: minerCard;
+}
+
+.directCardBody {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+}
+
+.directLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: 160px;
+}
+
+.directImageWrapper {
+  width: 160px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.directInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.shippingInfo {
+  margin-bottom: 10px;
+}
+
+.shippingLabel {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.shippingValue {
+  font-size: 15px;
+  font-weight: 600;
+  color: #FFB74D;
+}
+
+.perGPrice {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 4px 0 0;
+}
+
+.paymentIcons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: auto;
+  margin-bottom: 12px;
+}
+
+.paymentIcon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #fff;
+}
+
+.paymentIcon.btc { background: #F7931A; }
+.paymentIcon.eth { background: #627EEA; }
+.paymentIcon.ltc { background: #345D9D; }
+.paymentIcon.usdt { background: #26A17B; }
+.paymentIcon.usdc { background: #2775CA; }
+.paymentIcon.doge { background: #C2A633; }
+.paymentIcon.card { background: #1A1F71; }
+.paymentIcon.bells { background: #E8A838; }
+.paymentIcon.lky  { background: #4CAF50; }
+.paymentIcon.pep  { background: #5AB552; }
+.paymentIcon.jkc  { background: #7B5EA7; }
+.paymentIcon.dingo { background: #D4722A; }
+.paymentIcon.shic { background: #E84393; }
+.paymentIcon.crc  { background: #2196F3; }
+.paymentIcon.trmp { background: #B71C1C; }
+.coinDefault      { background: #4A6080; }
+
+/* Badge */
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  z-index: 3;
+  color: #fff;
+  background: linear-gradient(135deg, #FF6B35, #FF4500);
+}
+
+.badgeHOT {
+  background: linear-gradient(135deg, #FF6B35, #FF4500);
+}
+
+.badgeFUTURES {
+  background: linear-gradient(135deg, #4FC3F7, #2196F3);
+}
+
+.badgeSALE {
+  background: linear-gradient(135deg, #66BB6A, #43A047);
+}
+
+.badgeNEW {
+  background: linear-gradient(135deg, #AB47BC, #8E24AA);
+}
+
+/* Skeleton Loading */
+.skeletonCard {
+  background: rgba(20, 40, 80, 0.4);
+  border: 1px solid rgba(100, 150, 255, 0.1);
+  border-radius: 8px;
+  padding: 24px;
+  min-height: 300px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeletonHeader {
+  height: 60px;
+  background: rgba(100, 150, 255, 0.1);
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.skeletonBody {
+  height: 180px;
+  background: rgba(100, 150, 255, 0.08);
+  border-radius: 6px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Error State */
+.errorMessage {
+  text-align: center;
+  padding: 60px 20px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+}
+
+.retryButton {
+  margin-top: 16px;
+  padding: 10px 32px;
+  background: linear-gradient(135deg, rgba(30, 60, 100, 0.8) 0%, rgba(20, 40, 80, 0.8) 100%);
+  border: 1px solid rgba(100, 150, 255, 0.3);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.retryButton:hover {
+  background: linear-gradient(135deg, rgba(40, 80, 140, 0.9) 0%, rgba(30, 60, 100, 0.9) 100%);
+  border-color: rgba(100, 150, 255, 0.6);
+}
+
+/* Empty State */
+.emptyState {
+  text-align: center;
+  padding: 80px 20px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+  .banner,
+  .section {
+    padding-left: 60px;
+    padding-right: 60px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .banner,
+  .section {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .minerGrid,
+  .minerGridFull {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bannerImage {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner {
+    height: 200px;
+    padding: 0 20px;
+  }
+
+  .section {
+    padding: 40px 20px;
+  }
+
+  .bannerTitle {
+    font-size: 28px;
+  }
+
+  .sectionTitle {
+    font-size: 28px;
+  }
+
+  .minerCard {
+    width: 100%;
+    height: auto;
+  }
+
+  .minerGrid,
+  .minerGridFull {
+    grid-template-columns: 1fr;
+  }
+
+  .minerCardBody,
+  .directCardBody {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .minerInfo,
+  .directInfo {
+    width: 100%;
+  }
+
+  .minerSpecs {
+    justify-content: center;
+    width: 100%;
+  }
+}

@@ -1,0 +1,225 @@
+# =============================================================================
+# ABCHash 全栈项目 - Docker Compose 生产环境
+# 使用: docker compose up -d
+# =============================================================================
+
+services:
+  # ---------------------------------------------------------------------------
+  # MySQL 数据库
+  # ---------------------------------------------------------------------------
+  mysql:
+    image: mysql:8.0
+    container_name: abchash-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+      MYSQL_DATABASE: ${DB_NAME:-cloud_platform}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - /data/mysql:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # Redis 缓存
+  # ---------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: abchash-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - /data/redis:/data
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # RabbitMQ 消息队列
+  # ---------------------------------------------------------------------------
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: abchash-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-guest}
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MGMT_PORT:-15672}:15672"
+    volumes:
+      - /data/rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # 后端 API 服务 (Go/Gin)
+  # ---------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../deploy/docker/backend.Dockerfile
+    container_name: abchash-backend
+    environment:
+      - APP_SERVER_PORT=8080
+      - APP_SERVER_MODE=${SERVER_MODE:-release}
+      - APP_DATABASE_DRIVER=mysql
+      - APP_DATABASE_HOST=mysql
+      - APP_DATABASE_PORT=3306
+      - APP_DATABASE_USERNAME=${DB_USER:-root}
+      - APP_DATABASE_PASSWORD=${DB_PASSWORD:-root}
+      - APP_DATABASE_DBNAME=${DB_NAME:-cloud_platform}
+      - APP_REDIS_HOST=redis
+      - APP_REDIS_PORT=6379
+      - APP_REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - APP_JWT_SECRET=${JWT_SECRET:-change-this-secret-in-production}
+      - APP_JWT_EXPIRE_HOUR=${JWT_EXPIRE_HOUR:-24}
+      - APP_JWT_ISSUER=abchash
+      - APP_LOG_LEVEL=${LOG_LEVEL:-info}
+      - APP_LOG_FORMAT=json
+      - APP_LOG_OUTPUT=stdout
+      - APP_RABBITMQ_HOST=rabbitmq
+      - APP_RABBITMQ_PORT=5672
+      - APP_RABBITMQ_USERNAME=${RABBITMQ_USER:-guest}
+      - APP_RABBITMQ_PASSWORD=${RABBITMQ_PASS:-guest}
+      - APP_S3_REGION=${S3_REGION:-}
+      - APP_S3_BUCKET=${S3_BUCKET:-}
+      - APP_S3_ACCESS_KEY=${S3_ACCESS_KEY:-}
+      - APP_S3_SECRET_KEY=${S3_SECRET_KEY:-}
+      - APP_S3_ENDPOINT=${S3_ENDPOINT:-}
+      - APP_S3_CDN_DOMAIN=${S3_CDN_DOMAIN:-}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USERNAME=${SMTP_USERNAME:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - SMTP_FROM_ADDR=${SMTP_FROM_ADDR:-}
+      - SMTP_FROM_NAME=${SMTP_FROM_NAME:-ABCHash}
+      - ETHERSCAN_API_KEYS=${ETHERSCAN_API_KEYS:-}
+    expose:
+      - "8080"
+    volumes:
+      - /data/abchash-uploads:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # 前台用户端 (Next.js)
+  # ---------------------------------------------------------------------------
+  frontend-user:
+    build:
+      context: ./frontend-user
+      dockerfile: ../deploy/docker/frontend-user.Dockerfile
+      args:
+        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-/api/v1}
+    container_name: abchash-frontend-user
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-/api/v1}
+    expose:
+      - "3000"
+    depends_on:
+      - backend
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # 后台管理端 (Next.js)
+  # ---------------------------------------------------------------------------
+  frontend-admin:
+    build:
+      context: ./frontend-admin
+      dockerfile: ../deploy/docker/frontend-admin.Dockerfile
+      args:
+        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_ADMIN_API_URL:-/api/v1}
+    container_name: abchash-frontend-admin
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_ADMIN_API_URL:-/api/v1}
+    expose:
+      - "3000"
+    depends_on:
+      - backend
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # Nginx 反向代理 & 静态资源
+  # ---------------------------------------------------------------------------
+  nginx:
+    image: nginx:alpine
+    container_name: abchash-nginx
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ssl_certs:/etc/nginx/ssl:ro
+      - certbot_www:/var/www/certbot:ro
+      - ./frontend-user/public:/usr/share/nginx/frontend-public:ro
+    depends_on:
+      - backend
+      - frontend-user
+      - frontend-admin
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # Certbot (Let's Encrypt 自动续签)
+  # ---------------------------------------------------------------------------
+  certbot:
+    image: certbot/certbot:latest
+    container_name: abchash-certbot
+    volumes:
+      - ssl_certs:/etc/letsencrypt
+      - certbot_www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew --quiet; sleep 12h & wait $${!}; done'"
+    networks:
+      - abchash-network
+    restart: unless-stopped
+
+volumes:
+  ssl_certs:
+    driver: local
+  certbot_www:
+    driver: local
+
+networks:
+  abchash-network:
+    driver: bridge

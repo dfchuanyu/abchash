@@ -1,0 +1,52 @@
+server:
+  port: 8080
+  mode: release
+  read_timeout: 30
+  write_timeout: 30
+
+database:
+  driver: mysql
+  host: mysql
+  port: 3306
+  username: root
+  password: root
+  dbname: cloud_platform
+  max_idle: 10
+  max_open: 100
+
+redis:
+  host: redis
+  port: 6379
+  password: ""
+  db: 0
+  pool_size: 10
+
+jwt:
+  secret: "abchash-prod-jwt-secret-2026"
+  expire_hour: 24
+  issuer: abchash
+
+log:
+  level: info
+  format: json
+  output: stdout
+
+rabbitmq:
+  host: rabbitmq
+  port: 5672
+  username: guest
+  password: guest
+  vhost: /
+
+farm_api:
+  base_url: "http://farm-api:8180/api/v1"
+  app_token: "abchash-farm-token-2026"
+  timeout: 30
+
+s3:
+  region: "us-east-1"
+  bucket: ""
+  access_key: ""
+  secret_key: ""
+  endpoint: ""
+  cdn_domain: ""

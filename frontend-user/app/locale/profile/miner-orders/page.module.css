@@ -1,0 +1,181 @@
+.page {
+  padding: 0;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.breadcrumbLink {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.breadcrumbCurrent {
+  color: #fff;
+}
+
+/* Title */
+.pageTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 20px;
+}
+
+/* Table */
+.tableWrapper {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(62, 81, 130, 0.4);
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1100px;
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+/* Table Header */
+.table thead th {
+  padding: 16px 16px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
+  text-align: left;
+  white-space: nowrap;
+  background: rgba(30, 40, 70, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.table thead th:first-child {
+  padding-left: 40px;
+}
+
+.table thead th:last-child {
+  padding-right: 40px;
+  text-align: center;
+}
+
+/* Table Body */
+.table tbody tr {
+  transition: background 0.2s;
+}
+
+.table tbody tr:nth-child(odd) {
+  background: rgba(72, 84, 127, 0.12);
+}
+
+.table tbody tr:nth-child(even) {
+  background: rgba(72, 84, 127, 0.25);
+}
+
+.table tbody tr:hover {
+  background: rgba(72, 84, 127, 0.35);
+}
+
+.table tbody td {
+  padding: 18px 16px;
+  font-size: 16px;
+  color: #fff;
+  white-space: nowrap;
+  border: none;
+}
+
+.table tbody td:first-child {
+  padding-left: 40px;
+}
+
+.table tbody td:last-child {
+  padding-right: 40px;
+  text-align: center;
+}
+
+/* Status Cell */
+.statusCell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #40FFD3;
+  box-shadow: 0 0 6px #40FFD3;
+  flex-shrink: 0;
+}
+
+.statusDotWarning {
+  background: #FFB724;
+  box-shadow: 0 0 6px #FFB724;
+}
+
+.statusDotError {
+  background: #FF6B6B;
+  box-shadow: 0 0 6px #FF6B6B;
+}
+
+.statusText {
+  color: #40FFD3;
+  font-size: 16px;
+}
+
+/* Channel Tag */
+.channelTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #37E8FF;
+  font-size: 16px;
+}
+
+/* Action Button */
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #489CFF;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+
+.actionBtn:hover {
+  color: #6BB5FF;
+}
+
+.actionIcon {
+  font-size: 14px;
+}
+
+/* Empty State */
+.emptyState {
+  text-align: center;
+  padding: 80px 20px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+  .table thead th:first-child,
+  .table tbody td:first-child {
+    padding-left: 20px;
+  }
+  .table thead th:last-child,
+  .table tbody td:last-child {
+    padding-right: 20px;
+  }
+}

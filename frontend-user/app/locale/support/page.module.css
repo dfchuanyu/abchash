@@ -1,0 +1,354 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(119deg, rgb(3, 12, 32) 13%, rgb(9, 20, 54) 37%, rgb(16, 37, 85) 50%, rgb(11, 28, 66) 62%, rgb(3, 7, 21) 90%);
+}
+
+/* Banner Section */
+.banner {
+  height: 330px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #000510;
+}
+
+/* 背景图设置 */
+.bannerBg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/help/help-banner.png');
+  background-size: 1100px auto; /* 宽度约为 1100px，高度自适应 */
+  background-position: center;
+  background-repeat: no-repeat; /* 防止背景图重复 */
+  z-index: 1;
+}
+
+/* 针对小屏幕的自适应处理 */
+@media (max-width: 1100px) {
+  .bannerBg {
+    background-size: cover; /* 在屏幕小于 1100px 时切换为 cover 模式以填满容器 */
+  }
+}
+
+.bannerImage {
+  position: absolute;
+  right: 200px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 500px;
+  height: auto;
+  opacity: 0.85;
+}
+
+.bannerContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px; /* 与页面主体宽度一致 */
+  padding: 0 40px;
+  text-align: left; /* 关键：文字靠左 */
+}
+
+.bannerTitle {
+  font-size: 42px;
+  font-weight: 600;
+  color: #999;
+  background: linear-gradient(180deg, #fff 37.5%, #aab7db 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bannerSubtitle {
+  font-size: 16px;
+  color: #999;
+  margin: 0;
+}
+
+/* Q&A Section */
+.qaSection {
+  padding: 60px 0;
+  max-width: 1440px;
+  margin: 0px auto;
+}
+
+.sectionTitle {
+  font-size: 42px;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 48px;
+  background: linear-gradient(180deg, #fff 37.5%, #aab7db 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: 'Poppins', sans-serif;
+}
+
+.qaList {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.qaItem {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.qaItem:last-child {
+  border-bottom: none;
+}
+
+.qaQuestion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.qaQuestion:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.qaQuestionText {
+  font-size: 16px;
+  color: #fff;
+  margin: 0;
+}
+
+.qaArrow {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  transition: transform 0.3s;
+}
+
+.qaArrowOpen {
+  transform: rotate(180deg);
+}
+
+.qaAnswer {
+  padding: 0 30px;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease-out;
+  background: rgba(72, 84, 127, 0.25);
+}
+
+.qaAnswerOpen {
+  padding: 24px 30px;
+  max-height: 500px;
+}
+
+.qaAnswerText {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.qaAnswerText p {
+  margin: 0 0 8px;
+}
+
+.qaAnswerText p:last-child {
+  margin-bottom: 0;
+}
+
+.qaTable {
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.qaTableRow {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 20px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.qaTableRow:last-child {
+  border-bottom: none;
+}
+
+.qaNote {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+/* Contact Section */
+.contactSection {
+  padding-bottom: 60px;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.contactCard {
+  background: rgba(72, 84, 127, 0.25);
+  border-radius: 8px;
+  padding: 32px 24px;
+  display: flex; /* 开启 flex 布局实现左右结构 */
+  align-items: center;
+  gap: 20px;
+  box-shadow: 3px 4px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s;
+  height: 200px; /* 统一固定高度，确保大小一致 */
+}
+
+.contactCard:hover {
+  transform: translateY(-5px);
+}
+
+.contactIcon {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  margin: 0; /* 移除居中 margin */
+}
+
+.contactIcon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.contactInfo {
+  flex: 1;
+  text-align: center; /* 文字依然居中 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contactTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 8px;
+}
+
+.contactDesc {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+.emailAddress {
+  font-size: 16px;
+  color: #fff;
+  font-weight: 500;
+  margin: 8px 0 0;
+}
+
+.qrContainer {
+  margin-top: 8px;
+}
+
+.qrGroup {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.qrImage {
+  border-radius: 4px;
+  padding: 2px;
+}
+
+/* 移除不再需要的样式 */
+.contactButton, .socialIcons {
+  display: none;
+}
+
+.socialQr {
+  width: 60px;
+  height: 60px;
+  background: #fff;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.socialQr img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .banner,
+  .qaSection,
+  .contactSection {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .contactGrid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .bannerTitle {
+    font-size: 32px;
+  }
+
+  .sectionTitle {
+    font-size: 32px;
+  }
+
+  .bannerImage {
+    display: none;
+  }
+
+  .contactCard {
+    height: auto;
+    min-height: auto;
+    padding: 24px 16px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contactIcon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .contactTitle {
+    font-size: 18px;
+  }
+
+  .contactDesc {
+    font-size: 13px;
+  }
+
+  .emailAddress {
+    font-size: 14px;
+    word-break: break-all;
+  }
+
+  .qrGroup {
+    gap: 8px;
+  }
+
+  .qrImage {
+    width: 56px;
+    height: 64px;
+  }
+}

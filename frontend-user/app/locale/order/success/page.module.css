@@ -1,0 +1,216 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(139deg, rgb(3, 12, 32) 13%, rgb(9, 20, 54) 37%, rgb(16, 37, 85) 50%, rgb(11, 28, 66) 62%, rgb(3, 7, 21) 90%);
+  padding-top: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Confetti background decoration */
+.confettiBg {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.38;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.confettiLeft {
+  position: absolute;
+  top: 46px;
+  left: 75px;
+  width: 1364px;
+  height: 931px;
+  object-fit: cover;
+  transform: rotate(-90deg);
+}
+
+.confettiRight {
+  position: absolute;
+  top: -27px;
+  right: -595px;
+  width: 1407px;
+  height: 960px;
+  object-fit: cover;
+  transform: rotate(90deg);
+}
+
+/* Modal Card */
+.modalOverlay {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.modal {
+  position: relative;
+  width: 600px;
+  background: radial-gradient(ellipse at center bottom, rgba(7, 75, 142, 0.98) 0%, rgba(4, 49, 91, 0.99) 50%, rgba(3, 37, 65, 0.995) 75%, rgba(2, 24, 40, 1) 100%);
+  background-color: rgba(2, 24, 40, 0.8);
+  border: 2px solid rgba(131, 206, 252, 0.75);
+  border-radius: 12px;
+  box-shadow: 2px 3px 6px 4px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  opacity: 0.95;
+  padding: 80px 50px 50px;
+  text-align: center;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 18px;
+  height: 18px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s;
+  line-height: 1;
+}
+
+.closeBtn:hover {
+  color: #fff;
+}
+
+/* Success Icon */
+.successIcon {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 147px;
+  height: 121px;
+  z-index: 11;
+}
+
+.successImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Title */
+.title {
+  font-size: 20px;
+  font-weight: 500;
+  color: #fff;
+  margin: 0 0 24px;
+}
+
+/* Message */
+.message {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 12px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.messageRow {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 8px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.linkBlue {
+  font-size: 18px;
+  font-weight: 500;
+  color: rgba(110, 207, 255, 0.8);
+}
+
+.linkOrange {
+  font-size: 18px;
+  font-weight: 500;
+  color: #FFB724;
+}
+
+/* Buttons */
+.buttonGroup {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.btnPrimary {
+  width: 200px;
+  height: 46px;
+  background: linear-gradient(166deg, #4899F6 11%, #2476F2 44%, #4B4BF3 76%);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btnPrimary:hover {
+  box-shadow: 0 8px 25px rgba(72, 153, 246, 0.4);
+}
+
+.btnSecondary {
+  width: 200px;
+  height: 46px;
+  background: #273349;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 1px 2px 4px 1px rgba(0, 0, 0, 0.24);
+  transition: all 0.3s;
+}
+
+.btnSecondary:hover {
+  background: #324461;
+}
+
+/* Decorative glow behind modal */
+.glowEffect {
+  position: absolute;
+  bottom: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 227px;
+  height: 147px;
+  background: radial-gradient(ellipse, rgba(72, 153, 246, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal {
+    width: calc(100vw - 40px);
+    max-width: 600px;
+    padding: 70px 30px 40px;
+  }
+
+  .buttonGroup {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .confettiBg {
+    display: none;
+  }
+}

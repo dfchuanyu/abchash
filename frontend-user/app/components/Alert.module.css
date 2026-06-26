@@ -1,0 +1,79 @@
+/* Modal Overlay */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Modal */
+.modal {
+  position: relative;
+  width: 600px;
+  max-width: 90vw;
+  background: radial-gradient(ellipse at center bottom, rgba(14, 58, 124, 0.98) 0%, rgba(8, 41, 82, 0.99) 50%, rgba(5, 32, 61, 0.995) 75%, rgba(2, 24, 40, 1) 100%);
+  border: 2px solid rgba(131, 206, 252, 0.75);
+  border-radius: 12px;
+  box-shadow: 2px 3px 6px 4px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(1px);
+  opacity: 0.95;
+  padding: 40px 80px 50px;
+  overflow: hidden;
+}
+
+.modalDecor {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 168px;
+  height: 168px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.modalClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+
+.modalClose:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.modalTitle {
+  font-size: 20px;
+  font-weight: 500;
+  color: #fff;
+  text-align: center;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.modalDesc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  margin: 0 0 28px;
+  line-height: 24px;
+}
